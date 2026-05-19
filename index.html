@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>단아쌤의 신비한 사주 보물상자 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            jua: ['Jua', 'sans-serif'],
+            gowun: ['Gowun Dodum', 'sans-serif'],
+            noto: ['Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            mystic: {
+              50:  '#f6f0ff',
+              100: '#ece1ff',
+              200: '#d6c2ff',
+              300: '#b894ff',
+              400: '#9b6bff',
+              500: '#7e45f7',
+              600: '#6a2fdc',
+              700: '#5421b0',
+              800: '#3b1480',
+              900: '#220a4d',
+            },
+            candy: {
+              pink: '#ffb6e6',
+              peach: '#ffd4a3',
+              mint:  '#b6f0d6',
+              sky:   '#b6dcff',
+            }
+          },
+          animation: {
+            'float-slow': 'float 7s ease-in-out infinite',
+            'float-medium': 'float 5s ease-in-out infinite',
+            'twinkle': 'twinkle 3s ease-in-out infinite',
+            'spin-slow': 'spin 25s linear infinite',
+            'pop-in': 'popIn 0.55s cubic-bezier(.34,1.56,.64,1) both',
+            'shimmer': 'shimmer 3s linear infinite',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    body {
+      font-family: 'Gowun Dodum', 'Noto Sans KR', sans-serif;
+      background: radial-gradient(ellipse at top, #3b1480 0%, #220a4d 45%, #11052b 100%);
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* 별 배경 */
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(255,255,255,0.9);
+    }
+
+    /* 카드 글래스모피즘 */
+    .glass {
+      background: linear-gradient(140deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 40px -10px rgba(126, 69, 247, 0.4),
+                  inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+
+    /* 보물상자 (제목 영역) */
+    .treasure-glow {
+      filter: drop-shadow(0 0 20px rgba(255, 215, 100, 0.55))
+              drop-shadow(0 0 40px rgba(184, 148, 255, 0.45));
+    }
+
+    /* 입력 필드 */
+    .mystic-input {
+      background: rgba(255,255,255,0.10);
+      border: 1.5px solid rgba(184,148,255,0.35);
+      color: white;
+      transition: all 0.25s;
+    }
+    .mystic-input::placeholder { color: rgba(255,255,255,0.45); }
+    .mystic-input:focus {
+      outline: none;
+      border-color: #d6c2ff;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 0 0 4px rgba(184,148,255,0.18);
+    }
+
+    /* 메인 버튼 (보물상자 열기) */
+    .magic-btn {
+      background: linear-gradient(135deg, #ffd86b 0%, #ff8ad1 45%, #9b6bff 100%);
+      background-size: 200% 200%;
+      animation: shimmer 4s ease infinite;
+      box-shadow: 0 10px 30px -5px rgba(255,138,209,0.5),
+                  0 0 25px rgba(255,216,107,0.3),
+                  inset 0 1px 0 rgba(255,255,255,0.4);
+      transition: transform 0.18s ease;
+    }
+    .magic-btn:hover { transform: translateY(-2px) scale(1.02); }
+    .magic-btn:active { transform: translateY(0) scale(0.98); }
+
+    /* 라디오 (성별) */
+    .radio-pill {
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .radio-pill input { display: none; }
+    .radio-pill .pill {
+      padding: 10px 0;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(184,148,255,0.3);
+      text-align: center;
+      font-weight: 500;
+    }
+    .radio-pill input:checked + .pill {
+      background: linear-gradient(135deg, #ffb6e6, #9b6bff);
+      border-color: rgba(255,255,255,0.5);
+      box-shadow: 0 6px 20px -3px rgba(184,148,255,0.55);
+      color: white;
+      font-weight: 700;
+    }
+    .radio-pill.male input:checked + .pill {
+      background: linear-gradient(135deg, #8ecdff, #6a2fdc);
+    }
+
+    /* 사주 8글자 카드 */
+    .pillar-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.16), rgba(126,69,247,0.18));
+      border: 1.5px solid rgba(255,255,255,0.22);
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+    }
+    .stem-glow { text-shadow: 0 0 14px currentColor, 0 0 28px currentColor; }
+
+    /* 오행 색 */
+    .el-wood  { background: linear-gradient(135deg, #6dd9a3, #2da16a); }
+    .el-fire  { background: linear-gradient(135deg, #ff8a8a, #d83a3a); }
+    .el-earth { background: linear-gradient(135deg, #f7d27c, #c08a3e); }
+    .el-metal { background: linear-gradient(135deg, #e8eaed, #9a9aa3); color: #2b2240 !important; }
+    .el-water { background: linear-gradient(135deg, #6fb0ff, #2a4cc9); }
+
+    .el-wood-text  { color: #6dd9a3; }
+    .el-fire-text  { color: #ff8a8a; }
+    .el-earth-text { color: #f7d27c; }
+    .el-metal-text { color: #e8eaed; }
+    .el-water-text { color: #8fc1ff; }
+
+    /* 막대 게이지 */
+    .bar-track {
+      background: rgba(255,255,255,0.10);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 1.1s cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* 흔들리는 별 장식 */
+    .sparkle { position: absolute; pointer-events: none; }
+
+    /* 모바일 최적화 */
+    @media (max-width: 480px) {
+      .pillar-stem  { font-size: 2.4rem; }
+      .pillar-branch{ font-size: 1.4rem; }
+    }
+    .pillar-stem   { font-size: 3rem; line-height: 1; font-weight: 900; }
+    .pillar-branch { font-size: 1.6rem; line-height: 1; font-weight: 700; }
+
+    /* 결과 카드 들어오는 애니메이션 stagger */
+    .stagger > *      { animation-delay: 0ms; }
+    .stagger > *:nth-child(2) { animation-delay: 90ms; }
+    .stagger > *:nth-child(3) { animation-delay: 180ms; }
+    .stagger > *:nth-child(4) { animation-delay: 270ms; }
+    .stagger > *:nth-child(5) { animation-delay: 360ms; }
+    .stagger > *:nth-child(6) { animation-delay: 450ms; }
+    .stagger > *:nth-child(7) { animation-delay: 540ms; }
+
+    /* 보물상자 아이콘 */
+    .box-emoji { font-size: 64px; }
+
+    .scrollbar-hidden::-webkit-scrollbar { display:none; }
+    .scrollbar-hidden { scrollbar-width: none; }
+
+    .label-tag {
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: inline-block;
+    }
+
+    /* 운세 카드 호버 효과 */
+    .fortune-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .fortune-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -10px rgba(184,148,255,0.4);
+    }
+
+    /* 스토리텔링 챕터 */
+    .story-section-title {
+      position: relative;
+      text-align: center;
+      margin: 28px 0 18px;
+    }
+    .story-section-title::before,
+    .story-section-title::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 32%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(214,194,255,0.5), transparent);
+    }
+    .story-section-title::before { left: 0; }
+    .story-section-title::after  { right: 0; }
+
+    .chapter-card {
+      background: linear-gradient(155deg, rgba(255,255,255,0.10), rgba(126,69,247,0.08));
+      border: 1.5px solid rgba(214,194,255,0.22);
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 35px -10px rgba(126,69,247,0.45);
+      overflow: hidden;
+    }
+    .chapter-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd86b, #ff8ad1);
+      color: #220a4d;
+      font-family: 'Jua', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .chapter-hook {
+      background: linear-gradient(135deg, rgba(255,216,107,0.14), rgba(255,138,209,0.16));
+      border-left: 4px solid #ffd86b;
+      padding: 14px 16px;
+      border-radius: 0 14px 14px 0;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #fff5d8;
+    }
+    .chapter-body p {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 12px;
+    }
+    .chapter-body p:last-child { margin-bottom: 0; }
+    .chapter-tip {
+      background: rgba(255,255,255,0.08);
+      border: 1px dashed rgba(214,194,255,0.4);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #ece1ff;
+    }
+    .pill-good, .pill-bad {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 4px 4px 0 0;
+    }
+    .pill-good {
+      background: linear-gradient(135deg, rgba(109,217,163,0.25), rgba(45,161,106,0.25));
+      border: 1px solid rgba(109,217,163,0.45);
+      color: #d1ffe6;
+    }
+    .pill-bad {
+      background: linear-gradient(135deg, rgba(255,138,138,0.20), rgba(216,58,58,0.20));
+      border: 1px solid rgba(255,138,138,0.45);
+      color: #ffd6d6;
+    }
+    .toc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      margin: 3px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(214,194,255,0.28);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toc-chip:hover {
+      background: rgba(214,194,255,0.18);
+      transform: translateY(-1px);
+    }
+    .ten-star-mini {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(214,194,255,0.22);
+      font-size: 11px;
+    }
+    .ten-star-mini b {
+      font-size: 16px;
+      font-family: 'Jua', sans-serif;
+      margin: 2px 0;
+    }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- 배경 별들 -->
+  <div id="stars" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- 떠다니는 큰 장식 (흐릿한 구체) -->
+  <div class="fixed top-10 -left-16 w-72 h-72 rounded-full bg-mystic-500/30 blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed bottom-0 -right-20 w-80 h-80 rounded-full bg-candy-pink/20 blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed top-1/3 right-10 w-48 h-48 rounded-full bg-mystic-300/20 blur-3xl pointer-events-none z-0"></div>
+
+  <main class="relative z-10 max-w-md mx-auto px-5 py-8 pb-20">
+
+    <!-- 헤더 -->
+    <header class="text-center mb-7">
+      <div class="treasure-glow inline-block mb-2 animate-float-medium">
+        <span class="box-emoji">🔮</span>
+      </div>
+      <h1 class="font-jua text-3xl sm:text-4xl tracking-tight">
+        단아쌤의<br>
+        <span class="bg-gradient-to-r from-candy-peach via-candy-pink to-mystic-200 bg-clip-text text-transparent">
+          신비한 사주 보물상자
+        </span>
+        <span class="inline-block animate-twinkle">✨</span>
+      </h1>
+      <p class="mt-2 text-mystic-100/80 text-sm font-gowun">
+        🌙 별빛이 알려주는 너의 운명 🌙
+      </p>
+    </header>
+
+    <!-- 입력 폼 카드 -->
+    <section id="form-section" class="glass rounded-3xl p-6 animate-pop-in">
+      <div class="flex items-center gap-2 mb-5">
+        <span class="text-2xl">📝</span>
+        <h2 class="font-jua text-lg">너에 대해 알려줘!</h2>
+      </div>
+
+      <form id="saju-form" class="space-y-4" novalidate>
+        <!-- 생년월일 -->
+        <div>
+          <label class="block text-sm mb-1.5 text-mystic-100/85 font-medium">
+            🎂 생년월일
+          </label>
+          <input type="date" id="birthdate" required
+                 min="1937-01-01" max="2026-12-31"
+                 class="mystic-input w-full rounded-2xl px-4 py-3 text-base" />
+        </div>
+
+        <!-- 양력/음력 -->
+        <div>
+          <label class="block text-sm mb-1.5 text-mystic-100/85 font-medium">
+            📜 역법
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="radio-pill">
+              <input type="radio" name="calendar" value="solar" checked />
+              <div class="pill">☀️ 양력</div>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="calendar" value="lunar" />
+              <div class="pill">🌙 음력</div>
+            </label>
+          </div>
+          <p class="mt-1.5 text-[11px] text-mystic-200/60">
+            ※ 데모는 양력 기준이라 음력 선택 시 양력 변환 없이 계산해요.
+          </p>
+        </div>
+
+        <!-- 시간 -->
+        <div>
+          <label class="block text-sm mb-1.5 text-mystic-100/85 font-medium">
+            ⏰ 태어난 시간
+          </label>
+          <div class="flex gap-2 items-center">
+            <input type="time" id="birthtime"
+                   class="mystic-input flex-1 rounded-2xl px-4 py-3 text-base" />
+            <label class="radio-pill flex items-center gap-1.5 px-3">
+              <input type="checkbox" id="unknown-time" />
+              <div class="pill px-3 py-2 whitespace-nowrap text-xs">시간 모름</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 성별 -->
+        <div>
+          <label class="block text-sm mb-1.5 text-mystic-100/85 font-medium">
+            💜 성별
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="radio-pill male">
+              <input type="radio" name="gender" value="male" />
+              <div class="pill">👦 남자</div>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="gender" value="female" checked />
+              <div class="pill">👧 여자</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 제출 -->
+        <button type="submit" class="magic-btn w-full rounded-2xl py-4 font-jua text-lg text-white mt-2">
+          ✨ 보물상자 열기 ✨
+        </button>
+
+        <p class="text-center text-[11px] text-mystic-200/55 leading-relaxed pt-1">
+          🌸 재미로 보는 사주에요. 입력하신 정보는 저장되지 않아요. 🌸
+        </p>
+      </form>
+    </section>
+
+    <!-- 결과 영역 -->
+    <section id="result-section" class="hidden mt-6 space-y-4 stagger"></section>
+
+    <!-- 다시하기 버튼 -->
+    <button id="reset-btn" class="hidden mt-5 w-full py-3 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition text-sm font-medium">
+      🔄 다시 보기
+    </button>
+
+  </main>
+
+  <footer class="relative z-10 text-center text-mystic-200/45 text-[11px] pb-6 font-gowun">
+    © 단아쌤의 신비한 사주 보물상자 · 별빛 한 스푼 ✨
+  </footer>
+
+  <script>
+    /* ────────────────────────────────────────────────
+       1. 배경 별 생성
+       ──────────────────────────────────────────────── */
+    (function makeStars() {
+      const container = document.getElementById('stars');
+      const N = 60;
+      for (let i = 0; i < N; i++) {
+        const s = document.createElement('div');
+        s.className = 'star animate-twinkle';
+        const size = Math.random() * 2 + 1;
+        s.style.width = s.style.height = size + 'px';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top  = Math.random() * 100 + '%';
+        s.style.animationDelay = (Math.random() * 3) + 's';
+        s.style.opacity = (Math.random() * 0.6 + 0.3).toFixed(2);
+        container.appendChild(s);
+      }
+    })();
+
+    /* ────────────────────────────────────────────────
+       2. 사주 계산 데이터
+       ──────────────────────────────────────────────── */
+    const CHEONGAN = ['갑','을','병','정','무','기','경','신','임','계'];
+    const CHEONGAN_HAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const JIJI       = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+    const JIJI_HAN   = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const JIJI_ANIMAL = ['🐭쥐','🐮소','🐯호랑이','🐰토끼','🐲용','🐍뱀','🐴말','🐑양','🐵원숭이','🐔닭','🐶개','🐷돼지'];
+
+    // 오행 매핑 (천간/지지)
+    const STEM_ELEMENT   = ['목','목','화','화','토','토','금','금','수','수']; // 갑을병정무기경신임계
+    const BRANCH_ELEMENT = ['수','토','목','목','토','화','화','토','금','금','토','수']; // 자축인묘진사오미신유술해
+    const STEM_YINYANG   = ['양','음','양','음','양','음','양','음','양','음'];
+
+    const ELEMENT_INFO = {
+      목: { emoji: '🌳', label: '나무 木', cls: 'el-wood',  text: 'el-wood-text',  vibe: '쑥쑥 자라나는 성장 에너지' },
+      화: { emoji: '🔥', label: '불 火',   cls: 'el-fire',  text: 'el-fire-text',  vibe: '활활 타오르는 열정의 불꽃' },
+      토: { emoji: '🌾', label: '땅 土',   cls: 'el-earth', text: 'el-earth-text', vibe: '든든하게 품어주는 안정감' },
+      금: { emoji: '⚔️', label: '쇠 金',   cls: 'el-metal', text: 'el-metal-text', vibe: '반짝이는 단단한 결단력' },
+      수: { emoji: '💧', label: '물 水',   cls: 'el-water', text: 'el-water-text', vibe: '유연하게 흐르는 지혜' },
+    };
+
+    // 일간(日干)별 성격 한 줄 — MZ 톤
+    const DAY_STEM_VIBE = {
+      갑: { title: '큰나무 갑목 🌳', desc: '리더 기질 만렙! 곧고 우직한 큰나무 같은 너. 자존심 세고 추진력 갑(甲)이야.' },
+      을: { title: '풀잎 을목 🌱',  desc: '부드럽지만 끈질긴 풀잎 타입. 섬세하고 센스 있어서 인기 많아!' },
+      병: { title: '태양 병화 ☀️',  desc: '주변을 환하게 밝히는 인싸 에너지. 화통하고 솔직 그 자체!' },
+      정: { title: '촛불 정화 🕯️',  desc: '은은하게 빛나는 매력 있어. 감성 풍부하고 분위기 메이커!' },
+      무: { title: '큰산 무토 ⛰️',  desc: '듬직 그 자체. 약속 잘 지키고 신뢰감 뿜뿜 ✨ 든든 보스 스타일.' },
+      기: { title: '옥토 기토 🌾',  desc: '포근하게 품어주는 사랑꾼. 꼼꼼하고 알뜰살뜰 살림 만렙!' },
+      경: { title: '쇠칼 경금 🗡️',  desc: '결단력 빠르고 의리 만렙. 한 번 맘 먹으면 끝까지 간다!' },
+      신: { title: '보석 신금 💎',  desc: '예민하고 섬세한 안목. 미적 감각 미쳤고 깐깐한 완벽주의자.' },
+      임: { title: '큰바다 임수 🌊',desc: '스케일 큰 자유 영혼. 머리 비상하고 어디든 흘러갈 수 있어!' },
+      계: { title: '이슬 계수 💧',  desc: '맑고 영민한 감수성. 직감 좋고 비밀스러운 매력의 소유자.' },
+    };
+
+    /* 일간별 깊이 있는 프로필 — 스토리텔링 재료 */
+    const DAY_STEM_DEEP = {
+      갑: {
+        nickname: '큰 나무', avatar: '🌳', tone: 'el-wood-text',
+        oneLine: '하늘을 향해 쭉 뻗는 큰 나무, 꺾이지 않는 자존심과 추진력의 소유자',
+        keyword: ['리더십', '곧음', '추진력', '책임감'],
+        story:   '당신은 마치 한 자리에 우뚝 선 거목 같아요. 사람들이 자연스럽게 그늘을 찾아 모이듯, 당신 곁엔 늘 누군가가 머물러요. 다만 너무 곧아서 가끔은 휘어질 줄도 알아야 안 부러진답니다.',
+        loveCore:    '맏이같이 듬직한 사랑을 해요. 좋아하면 직진, 한 번 마음 주면 잘 안 바꿔요. 다만 “나는 너의 그늘이 될게”라는 마음이 가끔 상대를 답답하게 만들 수도 있어요.',
+        wealthCore:  '돈을 “키우는” 사람이에요. 큰 그림으로 길게 보고 투자하면 토양에 뿌리내리듯 큰 재물이 됩니다. 단타·뽐내기 소비는 갑목의 운을 갉아먹어요.',
+        careerCore:  '조직에서 위로 올라갈 운명. 책임 맡으면 더 빛나요. 교육·기획·정치·법조·임업·건축처럼 “세우는” 일과 잘 맞아요.',
+        businessCore:'사장님 자리가 어울리지만, 혼자 다 하려다 지쳐요. 든든한 2인자(토 일주)를 옆에 두면 사업이 쭉 자라요.',
+        studyCore:   '오래 앉아서 깊게 파고드는 공부에 강해요. 시험·자격증·고시같이 큰 목표를 잡을수록 더 잘해요. 단기 암기보단 장기전 체질!',
+        matchHint:   '나를 가꿔주는 기토(己) 일주, 나에게 햇살이 되는 병화(丙) 일주. 자존심끼리 부딪치는 또 다른 갑목은 살짝 피하는 게 좋아요.',
+      },
+      을: {
+        nickname: '풀잎·꽃나무', avatar: '🌱', tone: 'el-wood-text',
+        oneLine: '바람에 흔들리지만 끝까지 살아남는 부드럽고 영리한 풀잎',
+        keyword: ['센스', '인복', '끈기', '유연함'],
+        story:   '겉보기엔 여리지만 절대 꺾이지 않는 풀잎. 바위 틈에서도 기어이 꽃을 피우는 타입이에요. 사람의 마음을 읽는 센스가 좋아 어딜 가도 “이쁨받는 막내” 포지션을 차지하죠.',
+        loveCore:    '연애 만렙. 분위기 잘 맞추고 표현도 다정해서 인기 많아요. 단점이 있다면 너무 잘 맞춰주다 본인 감정을 놓칠 수 있다는 것.',
+        wealthCore:  '큰돈보다 “꾸준한 돈”에 강한 사주. 부업·N잡·SNS 수익처럼 가지를 여러 갈래로 뻗을수록 풍요로워요.',
+        careerCore:  '디자인·패션·뷰티·문화예술·교육·서비스 등 “사람을 다루는” 일에서 두각. 까칠한 상사 밑에서도 살아남는 처세의 신!',
+        businessCore:'1인 브랜드, 작은 가게, 공방, 콘텐츠 사업에 강해요. 화려한 간판보다 “단골 만드는 능력”이 무기.',
+        studyCore:   '꼼꼼하고 노트 정리가 예술. 언어·예체능·문과 계열에서 빛나요. 분위기 좋은 공간에서 공부할수록 효율 UP!',
+        matchHint:   '내 가지를 받쳐주는 무토(戊) 일주, 따뜻하게 비춰주는 정화(丁) 일주가 찰떡. 차가운 신금(辛)과는 자주 다툴 수 있어요.',
+      },
+      병: {
+        nickname: '태양', avatar: '☀️', tone: 'el-fire-text',
+        oneLine: '온 세상을 환하게 비추는 태양, 안 비추면 그 자리가 어두워질 만큼 존재감 강한 사람',
+        keyword: ['열정', '솔직함', '인싸력', '리더십'],
+        story:   '당신이 들어오는 순간 분위기가 바뀌어요. 어두운 자리에 햇살 한 줌 떨어진 것처럼. 다만 태양도 24시간 떠 있으면 모두가 지쳐요. 가끔은 노을처럼 부드러워질 줄도 알아야 인기가 오래갑니다.',
+        loveCore:    '좋아하면 온 세상에 광고하는 스타일. 표현이 진심이고 화끈해서 상대를 빨리 사로잡지만, 식는 것도 빨라요. 천천히 따뜻해지는 사람과 만나면 균형이 잡혀요.',
+        wealthCore:  '잘 벌고 잘 써요. “쓰는 만큼 들어오는” 사주라 너무 아껴도 막혀요. 단, 충동지름은 절제! 무토·기토 옆에 두면 돈이 모입니다.',
+        careerCore:  '방송·MC·연예·마케팅·CEO·강사·기획·IT 프론트엔드까지 “주목받는” 자리가 다 맞아요. 음지에서 일하면 답답해서 병납니다.',
+        businessCore:'얼굴 보이는 사업·1인 기업이 잘 맞아요. SNS·유튜브·라이브 커머스가 천직. 직원 관리는 의외로 약점이라 시스템을 잘 짜야 해요.',
+        studyCore:   '단기 폭발 학습형. 시험 직전 몰아치기에 강해요. 그룹 스터디·발표·토론 수업에서 진가 발휘. 혼자 묵묵히는 못 견뎌요.',
+        matchHint:   '나를 더 빛내주는 신금(辛) 일주, 함께 타오르는 갑목(甲) 일주가 좋아요. 차가운 임수(壬) 일주와는 식기 쉬워요.',
+      },
+      정: {
+        nickname: '촛불·달빛', avatar: '🕯️', tone: 'el-fire-text',
+        oneLine: '어둠 속에서 가장 환한 빛, 은은하지만 끈질긴 감성형 불꽃',
+        keyword: ['감수성', '집중력', '예술성', '배려'],
+        story:   '큰 태양은 아니지만, 누군가의 책상 위 작은 등불처럼 꼭 필요한 빛이에요. 분위기를 읽는 안테나가 예민해 “정화 옆엔 있으면 마음이 편하다”는 말 많이 들었을 거예요.',
+        loveCore:    '오래 타는 사랑을 해요. 첫눈에 반하는 타입은 아니지만 한 번 빠지면 깊어요. 표현이 서툴 수 있어 상대가 자주 헷갈려해요.',
+        wealthCore:  '“기술·재능으로 버는 돈”이 가장 큰 사주. 손재주·전문성으로 단가를 올리는 게 정답. 도박성 투자는 절대 비추!',
+        careerCore:  '디자인·작가·예술·상담·간호·교육·연구처럼 섬세함이 무기인 분야에서 빛나요. 화려한 자리보다 “나만의 방”이 있는 일이 좋아요.',
+        businessCore:'작은 공방, 스튜디오, 1인 브랜드 사업이 최고. 사람 많이 만나는 사업보다 “작품으로 말하는” 사업이 잘 맞아요.',
+        studyCore:   '밤에 공부가 잘 되는 올빼미형. 한 분야를 깊이 파는 전공·연구에 강해요. 분위기·BGM·조명에 영향 많이 받으니 환경 셋팅이 핵심!',
+        matchHint:   '나에게 땔감이 되는 을목(乙) 일주, 함께 빛나는 갑목(甲) 일주와 좋아요. 비를 뿌리는 계수(癸) 일주는 우울모드 주의.',
+      },
+      무: {
+        nickname: '큰 산', avatar: '⛰️', tone: 'el-earth-text',
+        oneLine: '쉽게 흔들리지 않는 거대한 산, 다 품을 만큼 넓고 단단한 사람',
+        keyword: ['신뢰', '포용력', '뚝심', '중재력'],
+        story:   '말없이 곁을 지켜주는 산 같은 사람. 친구들이 힘들 때 가장 먼저 떠올리는 “안전기지”예요. 단, 너무 무거워서 본인이 흔들리고 싶을 때조차 못 흔들리는 게 단점이에요.',
+        loveCore:    '말보단 행동으로 사랑해요. 표현 적지만 약속 칼같이 지키는 진국. 단, 너무 묵직해서 상대가 답답해할 수 있으니 가끔은 살랑살랑도 필요!',
+        wealthCore:  '“쌓아두는” 재물운. 부동산·장기 적립·실물 자산에 강해요. 한 번 모은 돈은 잘 안 흩어지니 “느려도 결국 부자” 타입.',
+        careerCore:  '공무원·중개·부동산·건설·신뢰가 핵심인 직종에 강해요. 윗사람보다 “팀의 중심”으로 자리 잡았을 때 가장 빛나요.',
+        businessCore:'한 자리에서 오래 가는 사업이 답. 유행 따라가다 망하는 타입 아니고, 동네 터줏대감 같은 사업이 잘 맞아요.',
+        studyCore:   '엉덩이의 힘으로 공부해요. 머리보다 “안 자리에서 안 일어남”이 무기. 장기전 시험·자격증·고시에 강력!',
+        matchHint:   '나를 흔들어 깨우는 갑목(甲) 일주, 차분히 흐르는 임수(壬) 일주와 어울려요. 같은 무토끼리는 답답해질 수 있어요.',
+      },
+      기: {
+        nickname: '옥토·텃밭', avatar: '🌾', tone: 'el-earth-text',
+        oneLine: '무엇이든 잘 자라게 만드는 비옥한 흙, 자상하고 헌신적인 사람',
+        keyword: ['헌신', '꼼꼼함', '실속', '인복'],
+        story:   '받침이 되어주는 사람. 누가 와도 그 사람을 잘 자라게 만들어요. 본인의 빛보다 “남이 잘되는 모습”에서 행복을 느끼는 타입. 단, 가끔은 본인을 1순위로 두세요!',
+        loveCore:    '챙겨주는 사랑의 끝판왕. 다만 너무 다 해줘서 상대가 “고마운 줄 모르는” 경우가 생겨요. 받는 사랑도 익혀야 행복해져요.',
+        wealthCore:  '“실속”이라는 단어가 어울려요. 작게 시작해서 알차게 모으는 스타일. 자영업·임대·소소한 부업에 강해요.',
+        careerCore:  '서비스·상담·교육·요식·중개·HR처럼 “사람을 키우는” 직종 강추. 묵묵히 일 잘하는 ESFJ 느낌의 “회사의 진주”.',
+        businessCore:'프랜차이즈·작은 가게·동네 브랜드에 강해요. 손님 한 명 한 명 챙기는 정성이 곧 매출!',
+        studyCore:   '암기·정리·노트필기 만렙. 시험 직전 정리노트가 친구들 사이에서 인기. 꾸준히 쌓는 공부에 강해요.',
+        matchHint:   '나를 든든하게 지켜주는 갑목(甲) 일주, 따뜻한 정화(丁) 일주가 잘 맞아요. 너무 강한 경금(庚)은 살짝 거리감을.',
+      },
+      경: {
+        nickname: '도끼·쇳덩이', avatar: '⚒️', tone: 'el-metal-text',
+        oneLine: '단단하고 결단력 있는 도끼, 한 번 휘두르면 끝장을 보는 카리스마',
+        keyword: ['결단력', '의리', '추진력', '직진'],
+        story:   '망설임 없는 사람. 결정 빠르고 행동도 빠르죠. “할까 말까”라는 단어는 사전에 없어요. 단, 너무 직진이라 가끔 주변이 다칠 수 있으니 부드러움 한 스푼이 필요해요.',
+        loveCore:    '한 번 좋아하면 끝까지! 거짓말 못 하는 직진형. 다만 표현이 거칠 수 있어 상대가 상처받을 수도. “말랑한 말투” 연습이 필수.',
+        wealthCore:  '큰돈을 “단번에” 버는 사주. 영업·세일즈·투자에서 한 방 터지기 좋아요. 단, 잃을 때도 한 방이라 분산 투자 필수!',
+        careerCore:  '군·경·법조·외과·세일즈·스포츠·엔지니어처럼 “결단”이 핵심인 직종 강추. 책상에 묶이면 답답해서 못 견뎌요.',
+        businessCore:'영업력 기반 사업·B2B·중개·유통에 강해요. 한 번에 큰 계약 따내는 능력 만렙.',
+        studyCore:   '단기 집중 폭발형. 벼락치기의 신. 운동·체대·실기 시험에서도 우수해요. 장기전은 조금 약점.',
+        matchHint:   '나를 다듬어주는 정화(丁) 일주, 함께 단단한 무토(戊) 일주와 좋아요. 부드러운 을목(乙)과는 다툼 잦을 수 있어요.',
+      },
+      신: {
+        nickname: '보석', avatar: '💎', tone: 'el-metal-text',
+        oneLine: '예민하게 다듬어진 보석, 안목과 미감이 비범한 완벽주의자',
+        keyword: ['감각', '예리함', '완벽주의', '품격'],
+        story:   '한눈에 “좀 다른 사람”이라는 인상을 줘요. 평범한 걸 본능적으로 못 견뎌요. 다만 너무 예민해서 본인이 가장 힘든 타입. 무뎌질 줄 아는 것도 능력이에요.',
+        loveCore:    '쉽게 마음 주지 않지만 한 번 빠지면 깊어요. 까칠해 보여도 속은 다정한 츤데레 타입. 외모·말투·취향까지 다 보는 안목 보유.',
+        wealthCore:  '“프리미엄”이라는 단어가 어울려요. 명품·예술·금융·보석·고급 서비스에서 큰돈이 나와요. 박리다매는 NO!',
+        careerCore:  '디자이너·MD·바이어·심사위원·의료(미용·치과)·변호사·평론가 등 “안목으로 먹고사는” 일이 맞아요.',
+        businessCore:'고급 콘셉트·프리미엄 1인 브랜드·갤러리·살롱·셀렉트샵에 강해요. 양보다 질, 단가가 높을수록 잘됩니다.',
+        studyCore:   '예체능·언어·논술·전문 자격증에 강해요. 환경 까다로워서 도서관·카페·내 방 셋팅이 학습 효율 좌우.',
+        matchHint:   '나를 빛내주는 병화(丙) 일주, 차분한 기토(己) 일주와 어울려요. 너무 거친 경금(庚)·정화(丁)는 살짝 부담스러울 수 있어요.',
+      },
+      임: {
+        nickname: '큰 바다·강', avatar: '🌊', tone: 'el-water-text',
+        oneLine: '한없이 넓고 깊은 바다, 스케일 크고 자유로운 영혼',
+        keyword: ['지혜', '자유', '대범함', '직관'],
+        story:   '한 자리에 묶이지 않는 사람. 어디든 흘러갈 수 있는 자유로움이 무기. 머리 회전이 빠르고 사람도 잘 모아요. 단, 너무 넓어지면 깊이가 얕아지니 “전문 분야 하나”는 꼭 정해두세요.',
+        loveCore:    '쿨한 듯 보이지만 한 번 빠지면 깊어요. 자유를 존중해주는 사람과 만나야 행복. 구속하면 즉시 흘러가버립니다.',
+        wealthCore:  '“흐름”을 읽는 데 천재예요. 투자·트레이딩·트렌드 사업에 강점. 단, 도박은 절대 금물. 분산·시스템 매매가 답.',
+        careerCore:  '유통·물류·IT·연구·기획·작가·여행·국제 비즈니스처럼 “움직임”이 있는 일이 최고. 답답한 사무직은 금방 떠나요.',
+        businessCore:'온라인·해외·플랫폼·미디어 사업에 강해요. 큰 그림 잘 그리니 “기획자형 사장” 포지션이 잘 맞아요.',
+        studyCore:   '머리가 좋아 한 번에 이해하는 타입. 외우기보단 이해·응용에 강해요. 인문·경영·IT·심리학에서 두각.',
+        matchHint:   '나를 담는 무토(戊) 일주, 함께 깊이 있는 갑목(甲) 일주가 좋아요. 너무 뜨거운 병화(丙)와는 김 모락모락 다툼.',
+      },
+      계: {
+        nickname: '이슬·새벽 비', avatar: '🌧️', tone: 'el-water-text',
+        oneLine: '소리 없이 만물을 적시는 이슬, 직감 좋고 비밀스런 매력의 소유자',
+        keyword: ['직감', '섬세함', '예지력', '신중함'],
+        story:   '있는 듯 없는 듯 조용한데 빠지면 헤어 나올 수 없는 매력. 사람의 본심을 꿰뚫는 직감이 무기예요. 다만 너무 깊이 파고들다 본인이 가라앉을 수 있어 “털어내는 시간”이 꼭 필요해요.',
+        loveCore:    '비밀스런 분위기로 상대를 빠지게 만드는 타입. 표현은 적지만 마음은 진심. 신뢰가 깨지면 다시는 안 돌아와요.',
+        wealthCore:  '“정보·지식·콘텐츠”로 버는 돈이 가장 커요. 강의·전문 상담·연구용역·저작권 수익 등에 강해요.',
+        careerCore:  '연구·기획·작가·상담·심리·점·역술·종교·외교 등 “보이지 않는 것을 다루는” 직업이 강점.',
+        businessCore:'전문 컨설팅·1인 지식 사업·온라인 강의·작가·아카데미가 잘 맞아요. 큰 매장보다 “단단한 전문성”으로 승부.',
+        studyCore:   '직관·암기·언어 능력 만렙. 시험 운도 좋은 편. 새벽 공부가 가장 잘 맞으니 미라클 모닝 추천!',
+        matchHint:   '나를 잘 안아주는 무토(戊) 일주, 함께 흐르는 임수(壬) 일주와 좋아요. 너무 활활 타는 병화(丙)는 김으로 다 날아갈 수 있어요.',
+      },
+    };
+
+    /* 60갑자별 잘 맞는/조심할 일주 (간단 매핑: 일간 합/충 기반) */
+    // 천간 합: 갑기, 을경, 병신, 정임, 무계
+    // 천간 충: 갑경, 을신, 병임, 정계, 무기는 충 아님
+    const STEM_PAIR_HARMONY = { 갑:'기', 을:'경', 병:'신', 정:'임', 무:'계',
+                                기:'갑', 경:'을', 신:'병', 임:'정', 계:'무' };
+    const STEM_PAIR_CLASH   = { 갑:'경', 을:'신', 병:'임', 정:'계', 무:null,
+                                경:'갑', 신:'을', 임:'병', 계:'정', 기:null };
+
+    /* 띠별 잘 맞는 띠 (지지 삼합) */
+    const BRANCH_SAMHAP = {
+      자: ['신','진'], 축: ['사','유'], 인: ['오','술'], 묘: ['해','미'],
+      진: ['신','자'], 사: ['유','축'], 오: ['술','인'], 미: ['해','묘'],
+      신: ['자','진'], 유: ['사','축'], 술: ['인','오'], 해: ['묘','미']
+    };
+    const BRANCH_CLASH = {
+      자:'오', 축:'미', 인:'신', 묘:'유', 진:'술', 사:'해',
+      오:'자', 미:'축', 신:'인', 유:'묘', 술:'진', 해:'사'
+    };
+
+    /* ─── 60갑자 일주 해설 ─────────────────────────────
+       각 일주별 핵심 캐릭터 한 줄
+       ──────────────────────────────────────────────── */
+    const ILJU_PROFILE = {
+      // 갑목
+      갑자: { nick:'바다 위의 큰 나무', vibe:'영민하고 인성 깊은 학자형. 인복 만렙, 큰 그릇.' },
+      갑인: { nick:'숲 속의 호랑이', vibe:'리더 기질의 끝판왕. 자존심·고집·추진력 삼박자.' },
+      갑진: { nick:'용을 등에 업은 거목', vibe:'백호살 일주. 도전·역경 극복의 영웅 사주.' },
+      갑오: { nick:'한낮의 큰 나무', vibe:'활동력 만렙. 끼와 표현이 강한 인기형.' },
+      갑신: { nick:'칼 위의 큰 나무', vibe:'절목(絶木). 자기를 깎으며 성장하는 전문가형.' },
+      갑술: { nick:'가을 들판의 큰 나무', vibe:'통솔력·재물복. 단단한 토대 위의 추진가.' },
+      // 을목
+      을축: { nick:'얼어붙은 풀잎', vibe:'백호살. 인내·결혼복·도전형 끈기.' },
+      을묘: { nick:'토끼 위의 풀잎', vibe:'건록(乙卯). 인기 만렙·인복·예술성.' },
+      을사: { nick:'뱀 위의 풀잎', vibe:'영민한 말솜씨. 두뇌 회전 빠른 책략가.' },
+      을미: { nick:'양 위의 풀잎', vibe:'백호살. 끈기·도전·자수성가형.' },
+      을유: { nick:'닭 위의 풀잎', vibe:'절목(絶). 까칠한 매력의 완벽주의자.' },
+      을해: { nick:'물 위의 풀잎', vibe:'학문·인복·예술성. 사주아이.' },
+      // 병화
+      병자: { nick:'어둠 속 태양', vibe:'정관(正官). 명예·신뢰·인복.' },
+      병인: { nick:'호랑이 등의 태양', vibe:'장생(長生). 시작의 운·인기·리더.' },
+      병진: { nick:'용 위의 태양', vibe:'카리스마·예술감각·표현력.' },
+      병오: { nick:'한낮의 태양', vibe:'양인(羊刃)·제왕. 강렬한 자존심과 직진.' },
+      병신: { nick:'금속 위의 태양', vibe:'사업감각·재물복·이성복.' },
+      병술: { nick:'가을 들판의 태양', vibe:'백호살. 박력·집념·표현.' },
+      // 정화
+      정축: { nick:'어두운 들녘의 촛불', vibe:'백호살. 깊은 신뢰·인내·은밀한 영향력.' },
+      정묘: { nick:'토끼 위의 촛불', vibe:'학문복·인성·감성 풍부.' },
+      정사: { nick:'뱀 위의 촛불', vibe:'제왕(帝旺). 직관·집중력·표현.' },
+      정미: { nick:'양 위의 촛불', vibe:'부드러움·감수성·인덕.' },
+      정유: { nick:'닭 위의 촛불', vibe:'재성. 미적 감각·재물복.' },
+      정해: { nick:'물 위의 촛불', vibe:'관성. 사색·신앙·예술성.' },
+      // 무토
+      무자: { nick:'물가의 큰 산', vibe:'재성. 신중·재물복·돈 보는 눈.' },
+      무인: { nick:'호랑이 위의 산', vibe:'장생. 도전·리더십·실행력.' },
+      무진: { nick:'용을 품은 산', vibe:'괴강 후보. 카리스마·뚝심·큰 그릇.' },
+      무오: { nick:'한낮의 큰 산', vibe:'인성. 영민함·집중력·인덕.' },
+      무신: { nick:'금광 품은 산', vibe:'식상. 책략·감각·실력파.' },
+      무술: { nick:'가을의 큰 산', vibe:'괴강살. 단단함·고집·강한 의지.' },
+      // 기토
+      기축: { nick:'얼어붙은 텃밭', vibe:'안정·인내·결혼복·진국.' },
+      기묘: { nick:'토끼 위의 텃밭', vibe:'관성. 예민·섬세·완벽주의.' },
+      기사: { nick:'뱀 위의 텃밭', vibe:'인성. 신앙·학문·직관.' },
+      기미: { nick:'양 위의 텃밭', vibe:'비겁. 후덕·포용·결혼복.' },
+      기유: { nick:'닭 위의 텃밭', vibe:'식상. 정밀·꼼꼼·기술자형.' },
+      기해: { nick:'물 위의 텃밭', vibe:'재성. 풍요·인복·재물복.' },
+      // 경금
+      경자: { nick:'바다의 도끼', vibe:'식상. 자유·표현·활동성.' },
+      경인: { nick:'호랑이 위의 도끼', vibe:'절(絶). 사업감·역마·이동.' },
+      경진: { nick:'용을 등에 업은 도끼', vibe:'괴강살. 카리스마·강한 결단·전투력.' },
+      경오: { nick:'말 위의 도끼', vibe:'관성. 결단·명예·직진.' },
+      경신: { nick:'금속의 도끼', vibe:'건록·비겁. 강력한 자아·의리.' },
+      경술: { nick:'가을의 도끼', vibe:'괴강살. 추진력·고집·집념.' },
+      // 신금
+      신축: { nick:'얼어붙은 보석', vibe:'인성. 신중·인내·학문복.' },
+      신묘: { nick:'토끼 위의 보석', vibe:'절(絶). 반전 매력·완벽주의·예민.' },
+      신사: { nick:'뱀 위의 보석', vibe:'관성. 화려·인기·세련.' },
+      신미: { nick:'양 위의 보석', vibe:'인성. 풍부한 정·인덕.' },
+      신유: { nick:'닭 위의 보석', vibe:'건록. 예민·완벽·안목.' },
+      신해: { nick:'물 위의 보석', vibe:'식상. 자유·예술성·표현.' },
+      // 임수
+      임자: { nick:'한밤의 큰 강', vibe:'양인·제왕. 강한 흐름·자유·총명.' },
+      임인: { nick:'호랑이 위의 바다', vibe:'식상. 자유·역마·창의.' },
+      임진: { nick:'용을 품은 바다', vibe:'괴강살. 큰 그릇·카리스마·통찰.' },
+      임오: { nick:'한낮의 큰 강', vibe:'재성. 매력·표현·이성복.' },
+      임신: { nick:'금속의 바다', vibe:'인성. 두뇌·학문·직관.' },
+      임술: { nick:'가을의 큰 강', vibe:'괴강살. 깊이·집념·통찰.' },
+      // 계수
+      계축: { nick:'얼어붙은 이슬', vibe:'백호살. 인내·강단·은밀한 영향력.' },
+      계묘: { nick:'토끼 위의 이슬', vibe:'식상. 영리·표현·재능.' },
+      계사: { nick:'뱀 위의 이슬', vibe:'재성. 직관·이성복·통찰.' },
+      계미: { nick:'양 위의 이슬', vibe:'관성. 끈기·인내·신뢰.' },
+      계유: { nick:'닭 위의 이슬', vibe:'인성. 학문·예술·감각.' },
+      계해: { nick:'바다 위의 이슬', vibe:'제왕·비겁. 깊은 사색·자유·통찰.' },
+    };
+
+    /* ─── 신살(神煞) 룰 ───────────────────────────────
+       사주에 어떤 별이 박혀 있는지를 찾는 규칙
+       ──────────────────────────────────────────────── */
+    // 천을귀인 (天乙貴人) — 일간(또는 년간) 기준 지지
+    const CHEONUL = {
+      갑:['축','미'], 무:['축','미'], 경:['축','미'],
+      을:['자','신'], 기:['자','신'],
+      병:['해','유'], 정:['해','유'],
+      신:['인','오'],
+      임:['사','묘'], 계:['사','묘'],
+    };
+    // 문창귀인 (文昌貴人) — 일간 기준 지지
+    const MUNCHANG = { 갑:'사', 을:'오', 병:'신', 정:'유', 무:'신', 기:'유', 경:'해', 신:'자', 임:'인', 계:'묘' };
+    // 도화살 (桃花殺) / 역마살 (驛馬殺) / 화개살 (華蓋殺) — 년지·일지 삼합 기준
+    function samhapGroup(branch) {
+      if (['신','자','진'].includes(branch)) return 'sinjajin';
+      if (['사','유','축'].includes(branch)) return 'sayuchuk';
+      if (['인','오','술'].includes(branch)) return 'inosul';
+      if (['해','묘','미'].includes(branch)) return 'haemyomi';
+      return null;
+    }
+    const DOHWA_BY_GROUP   = { sinjajin:'유', sayuchuk:'오', inosul:'묘', haemyomi:'자' };
+    const YEOKMA_BY_GROUP  = { sinjajin:'인', sayuchuk:'해', inosul:'신', haemyomi:'사' };
+    const HWAGAE_BY_GROUP  = { sinjajin:'진', sayuchuk:'축', inosul:'술', haemyomi:'미' };
+    // 양인 (羊刃) — 일간 기준 지지 (양일간만 강한 양인)
+    const YANGIN = { 갑:'묘', 을:'진', 병:'오', 정:'미', 무:'오', 기:'미', 경:'유', 신:'술', 임:'자', 계:'축' };
+    // 백호살 (白虎殺) — 60갑자 7개
+    const BAEKHO = ['갑진','을미','병술','정축','무진','임술','계축'];
+    // 괴강살 (魁罡殺) — 60갑자 4개
+    const GOIGANG = ['경진','경술','임진','임술','무진','무술'];
+
+    /* ─── 공망(空亡) ─────────────────────────────────
+       일주의 갑자순(0~9, 10~19, …)별로 빠진 두 지지
+       ──────────────────────────────────────────────── */
+    const GONGMANG_BY_DECADE = [
+      ['술','해'], // 0~9   갑자순(甲子旬)
+      ['신','유'], // 10~19 갑술순
+      ['오','미'], // 20~29 갑신순
+      ['진','사'], // 30~39 갑오순
+      ['인','묘'], // 40~49 갑진순
+      ['자','축'], // 50~59 갑인순
+    ];
+
+    /* ─── 십이운성(十二運星) ─────────────────────────
+       일간이 12지지 각각에서 어떤 단계인지
+       장생-목욕-관대-건록-제왕-쇠-병-사-묘-절-태-양 (12단계)
+       ──────────────────────────────────────────────── */
+    const SIPYI_STAGES = ['장생','목욕','관대','건록','제왕','쇠','병','사','묘','절','태','양'];
+    // 각 일간이 "장생"하는 지지 (양간은 순행, 음간은 역행)
+    const JANGSAENG_BRANCH = { 갑:'해', 을:'오', 병:'인', 정:'유', 무:'인', 기:'유', 경:'사', 신:'자', 임:'신', 계:'묘' };
+    const STEM_YANG_FLAG   = { 갑:1, 병:1, 무:1, 경:1, 임:1, 을:0, 정:0, 기:0, 신:0, 계:0 };
+    function getSipyiTable(stem) {
+      const start = JIJI.indexOf(JANGSAENG_BRANCH[stem]);
+      const yang  = STEM_YANG_FLAG[stem];
+      const table = {};
+      for (let i = 0; i < 12; i++) {
+        const bIdx = yang ? (start + i) % 12 : ((start - i) % 12 + 12) % 12;
+        table[JIJI[bIdx]] = SIPYI_STAGES[i];
+      }
+      return table;
+    }
+    // 십이운성 단계별 의미(한 줄)
+    const SIPYI_MEANING = {
+      장생: { emoji:'🌱', desc:'시작·탄생의 기운. 순수하고 발전적이에요.' },
+      목욕: { emoji:'🛁', desc:'성장통·변동·이성 관계. 자기 정비의 시기.' },
+      관대: { emoji:'👔', desc:'독립·성년·자신감 충만한 단계.' },
+      건록: { emoji:'🏆', desc:'능력 절정·자수성가·실력으로 인정받음.' },
+      제왕: { emoji:'👑', desc:'가장 강한 단계. 카리스마와 결단력.' },
+      쇠:   { emoji:'🍂', desc:'성숙·차분함. 내실 다지는 시기.' },
+      병:   { emoji:'🤒', desc:'예민·고민·내성적. 정서적 깊이.' },
+      사:   { emoji:'🌙', desc:'사색·종교·고요. 깊이 있는 통찰력.' },
+      묘:   { emoji:'⚱️', desc:'저장·축적·은둔. 묵묵히 모으는 단계.' },
+      절:   { emoji:'✂️', desc:'단절·변화·전환점. 새 출발 직전.' },
+      태:   { emoji:'🌸', desc:'잉태·시작 직전·잠재력 충전.' },
+      양:   { emoji:'🐣', desc:'양육·준비·돌봄의 단계.' },
+    };
+
+    // 60갑자 생성
+    function buildSexagenary() {
+      const arr = [];
+      for (let i = 0; i < 60; i++) {
+        arr.push([CHEONGAN[i % 10], JIJI[i % 12]]);
+      }
+      return arr;
+    }
+    const SEXAGENARY = buildSexagenary();
+
+    /* ────────────────────────────────────────────────
+       3. 사주 계산 로직
+       ──────────────────────────────────────────────── */
+
+    // 두 날짜 사이 일수 차
+    function diffDays(d1, d2) {
+      const ms = 86400000;
+      return Math.round((d2 - d1) / ms);
+    }
+
+    // 입춘 근사일 (양력 2/4)
+    function isBeforeIpchun(year, month, day) {
+      if (month < 2) return true;
+      if (month === 2 && day < 4) return true;
+      return false;
+    }
+
+    // 절기 근사 — 어느 "월지(月支)"인지 (인=2월~, 묘=3월~ …)
+    // 2/4 입춘=인월, 3/6 경칩=묘월, 4/5 청명=진월, 5/6 입하=사월, 6/6 망종=오월,
+    // 7/7 소서=미월, 8/8 입추=신월, 9/8 백로=유월, 10/8 한로=술월,
+    // 11/8 입동=해월, 12/7 대설=자월, 1/6 소한=축월
+    function getMonthBranchIdx(month, day) {
+      const terms = [
+        [2, 4, 2],  // 인
+        [3, 6, 3],  // 묘
+        [4, 5, 4],  // 진
+        [5, 6, 5],  // 사
+        [6, 6, 6],  // 오
+        [7, 7, 7],  // 미
+        [8, 8, 8],  // 신
+        [9, 8, 9],  // 유
+        [10, 8, 10],// 술
+        [11, 8, 11],// 해
+        [12, 7, 0], // 자
+        [1, 6, 1],  // 축
+      ];
+      // 위 표는 [start_month, start_day, branch_idx]
+      // 입력 (month,day) 가 어디 구간에 속하는지 찾는다 (순환)
+      // 단순화: 월/일을 (m*100+d)로 비교
+      const md = month * 100 + day;
+      // 인월부터 시작
+      const idx = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1];
+      const cuts = [
+        2*100+4,  // 인 시작
+        3*100+6,
+        4*100+5,
+        5*100+6,
+        6*100+6,
+        7*100+7,
+        8*100+8,
+        9*100+8,
+        10*100+8,
+        11*100+8,
+        12*100+7, // 자 시작
+        1*100+6,  // 축 시작 (다음해)
+      ];
+      // 1/6 이전이면 전년의 자월(idx 0)
+      if (md < cuts[11]) return 0; // 자월
+      if (md >= cuts[11] && md < cuts[0]) return 1; // 축월
+      for (let i = 0; i < 11; i++) {
+        if (md >= cuts[i] && md < cuts[i+1]) return idx[i];
+      }
+      return 0;
+    }
+
+    // 시(時)의 지지 인덱스 (자시 = 23:30~01:29)
+    function getHourBranchIdx(hour, minute) {
+      const total = hour * 60 + minute;
+      if (total >= 23*60+30 || total < 1*60+30) return 0;
+      if (total < 3*60+30)  return 1;
+      if (total < 5*60+30)  return 2;
+      if (total < 7*60+30)  return 3;
+      if (total < 9*60+30)  return 4;
+      if (total < 11*60+30) return 5;
+      if (total < 13*60+30) return 6;
+      if (total < 15*60+30) return 7;
+      if (total < 17*60+30) return 8;
+      if (total < 19*60+30) return 9;
+      if (total < 21*60+30) return 10;
+      return 11;
+    }
+
+    function calcSaju({ year, month, day, hour, minute, hasTime }) {
+      // 1) 년주
+      let calcYear = year;
+      if (isBeforeIpchun(year, month, day)) calcYear -= 1;
+      const yearStemIdx   = ((calcYear - 4) % 10 + 10) % 10;
+      const yearBranchIdx = ((calcYear - 4) % 12 + 12) % 12;
+
+      // 2) 월주
+      const monthBranchIdx = getMonthBranchIdx(month, day);
+      // 인월(=인덱스2)부터 0,1,…11 (자=10, 축=11)
+      // 인월에서의 오프셋 m (0~11)
+      const offsetFromIn = (monthBranchIdx - 2 + 12) % 12;
+      // 년간(year stem)에 따라 인월 천간 시작이 결정 (년두법)
+      // 갑/기→병(2), 을/경→무(4), 병/신→경(6), 정/임→임(8), 무/계→갑(0)
+      const inMonthStartMap = [2,4,6,8,0,2,4,6,8,0]; // index by year stem idx
+      const monthStemIdx = (inMonthStartMap[yearStemIdx] + offsetFromIn) % 10;
+
+      // 3) 일주 (1900-01-01 = 갑술, index 10)
+      const base = new Date(Date.UTC(1900, 0, 1));
+      const target = new Date(Date.UTC(year, month - 1, day));
+      const days = diffDays(base, target);
+      const sexIdx = ((10 + days) % 60 + 60) % 60;
+      const dayStemIdx   = sexIdx % 10;
+      const dayBranchIdx = sexIdx % 12;
+
+      // 4) 시주
+      let hourPillar = null;
+      if (hasTime) {
+        const hbIdx = getHourBranchIdx(hour, minute);
+        // 시두법: 일간에 따라 자시 천간 시작
+        // 갑/기→갑(0), 을/경→병(2), 병/신→무(4), 정/임→경(6), 무/계→임(8)
+        const hourStartMap = [0,2,4,6,8,0,2,4,6,8];
+        const hourStemIdx = (hourStartMap[dayStemIdx] + hbIdx) % 10;
+        hourPillar = { stem: hourStemIdx, branch: hbIdx };
+      }
+
+      return {
+        year:  { stem: yearStemIdx,  branch: yearBranchIdx  },
+        month: { stem: monthStemIdx, branch: monthBranchIdx },
+        day:   { stem: dayStemIdx,   branch: dayBranchIdx   },
+        hour:  hourPillar,
+      };
+    }
+
+    /* ────────────────────────────────────────────────
+       4. 오행 분포
+       ──────────────────────────────────────────────── */
+    function calcElements(saju) {
+      const counts = { 목:0, 화:0, 토:0, 금:0, 수:0 };
+      const pillars = [saju.year, saju.month, saju.day];
+      if (saju.hour) pillars.push(saju.hour);
+      for (const p of pillars) {
+        counts[STEM_ELEMENT[p.stem]]++;
+        counts[BRANCH_ELEMENT[p.branch]]++;
+      }
+      return counts;
+    }
+
+    /* ────────────────────────────────────────────────
+       5. 운세 해석 (간단 버전, MZ 톤)
+       ──────────────────────────────────────────────── */
+    function getFortune(saju, elements) {
+      const dayStem = CHEONGAN[saju.day.stem];
+      const total = Object.values(elements).reduce((a,b)=>a+b,0);
+      const max = Object.entries(elements).sort((a,b)=>b[1]-a[1])[0];
+      const min = Object.entries(elements).sort((a,b)=>a[1]-b[1])[0];
+
+      // 사랑운
+      let love;
+      if (elements.화 >= 3) love = "💗 표현 많고 다정! 좋아하면 직진 스타일. 가끔 너무 들이댈 수 있으니 페이스 조절!";
+      else if (elements.수 >= 3) love = "💙 은근한 매력으로 상대를 빠지게 만드는 스타일. 깊은 대화가 통하는 사람과 찰떡!";
+      else if (elements.목 >= 3) love = "💚 순수하고 풋풋한 연애 스타일. 같이 성장하는 관계를 좋아해요!";
+      else if (elements.금 >= 3) love = "🤍 츤데레 매력 폭발! 표현은 적어도 한 번 마음 주면 끝까지 의리 지켜요.";
+      else if (elements.토 >= 3) love = "💛 안정적이고 든든한 사랑꾼. 결혼 상대로 인기 많은 타입이에요!";
+      else love = "🎀 균형 잡힌 연애관! 상황에 따라 매력 포인트가 달라지는 다재다능 러버.";
+
+      // 직업/적성
+      let career;
+      if (elements.목 >= 3) career = "🌱 기획·교육·디자인·식물/환경 쪽이 잘 맞아요. 아이디어 뱅크!";
+      else if (elements.화 >= 3) career = "🎤 방송·마케팅·연예·요식업·IT 같은 화려한 분야가 딱! 끼가 넘쳐요.";
+      else if (elements.토 >= 3) career = "🏛️ 부동산·공무원·중개·요리·상담 등 사람 사이를 잇는 일에 강해요.";
+      else if (elements.금 >= 3) career = "💼 금융·법조·의료·엔지니어·운동 등 칼같은 판단이 필요한 분야가 강점!";
+      else if (elements.수 >= 3) career = "🧠 연구·기획·작가·IT·유통·여행 등 두뇌와 흐름이 중요한 일에서 빛나요.";
+      else career = "🌈 여러 분야를 두루 잘하는 멀티 플레이어! 융합 직군이 잘 맞아요.";
+
+      // 재물운
+      let wealth;
+      const yangCount = STEM_YINYANG[saju.day.stem] === '양' ? 1 : 0;
+      if (elements.금 + elements.토 >= 4) wealth = "💰 모으는 재미를 아는 알뜰형. 큰 손해는 잘 안 봐요!";
+      else if (elements.화 >= 3) wealth = "💸 쓸 땐 화끈! 들어오는 돈도 크지만 나가는 돈도 빠른 편이에요.";
+      else if (elements.수 >= 3) wealth = "🌊 돈의 흐름을 잘 읽어요. 투자·재테크 공부하면 큰 이득!";
+      else wealth = "🍀 꾸준히 모으면 잔잔하게 불어나는 안정형 재물운이에요.";
+
+      // 강점 / 약점
+      const strong = max[1] >= 3 ? `${ELEMENT_INFO[max[0]].emoji} ${max[0]}(${ELEMENT_INFO[max[0]].label})` : '균형';
+      const weak   = min[1] === 0 ? `${ELEMENT_INFO[min[0]].emoji} ${min[0]}(${ELEMENT_INFO[min[0]].label})` : '없음';
+
+      return { love, career, wealth, strong, weak, max, min };
+    }
+
+    /* ────────────────────────────────────────────────
+       5-1. 십성(十星) 분석 — 일간 기준
+       ──────────────────────────────────────────────── */
+    // 오행 관계: 일간 기준
+    //   같음 = 비겁(比劫), 일간이 생함 = 식상(食傷),
+    //   일간이 극함 = 재성(財星), 일간을 극함 = 관성(官星),
+    //   일간을 생함 = 인성(印星)
+    const ELEMENT_GENERATE = { 목:'화', 화:'토', 토:'금', 금:'수', 수:'목' }; // A→B(A생B)
+    const ELEMENT_OVERCOME = { 목:'토', 토:'수', 수:'화', 화:'금', 금:'목' }; // A→B(A극B)
+
+    function getTenStars(saju, elements) {
+      const dayEl = STEM_ELEMENT[saju.day.stem];
+      const generated = ELEMENT_GENERATE[dayEl];        // 식상
+      const overcome  = ELEMENT_OVERCOME[dayEl];        // 재성
+      const overByMe  = Object.entries(ELEMENT_OVERCOME).find(([k,v])=>v===dayEl)[0]; // 관성 (나를 극)
+      const generMe   = Object.entries(ELEMENT_GENERATE).find(([k,v])=>v===dayEl)[0]; // 인성 (나를 생)
+
+      return {
+        비겁: elements[dayEl],     // 같은 오행 (자신 포함)
+        식상: elements[generated], // 표현, 활동, 사업, 자식
+        재성: elements[overcome],  // 돈, 이성(남자 기준)
+        관성: elements[overByMe],  // 직장, 명예, 이성(여자 기준)
+        인성: elements[generMe],   // 학문, 어머니, 문서
+        map: { 비겁:dayEl, 식상:generated, 재성:overcome, 관성:overByMe, 인성:generMe }
+      };
+    }
+
+    /* ────────────────────────────────────────────────
+       5-2. 2026 올해 운세 — 세운(歲運)
+       ──────────────────────────────────────────────── */
+    function getYearAnalysis(saju, elements, targetYear) {
+      // 세운 간지: (year - 4) % 60
+      const sexIdx = ((targetYear - 4) % 60 + 60) % 60;
+      const ySIdx = sexIdx % 10;
+      const yBIdx = sexIdx % 12;
+      const ySEl  = STEM_ELEMENT[ySIdx];
+      const yBEl  = BRANCH_ELEMENT[yBIdx];
+      return {
+        sexIdx, stemIdx: ySIdx, branchIdx: yBIdx,
+        stem: CHEONGAN[ySIdx], branch: JIJI[yBIdx],
+        stemEl: ySEl, branchEl: yBEl,
+        ganji: `${CHEONGAN[ySIdx]}${JIJI[yBIdx]}년 (${CHEONGAN_HAN[ySIdx]}${JIJI_HAN[yBIdx]})`,
+        animal: JIJI_ANIMAL[yBIdx],
+      };
+    }
+
+    /* 일간과 세운 천간의 관계 → 한 줄 톤 결정 */
+    function relationToDay(daySIdx, otherEl) {
+      const dayEl = STEM_ELEMENT[daySIdx];
+      if (dayEl === otherEl) return '비겁';
+      if (ELEMENT_GENERATE[dayEl] === otherEl) return '식상';
+      if (ELEMENT_OVERCOME[dayEl] === otherEl) return '재성';
+      if (ELEMENT_OVERCOME[otherEl] === dayEl) return '관성';
+      if (ELEMENT_GENERATE[otherEl] === dayEl) return '인성';
+      return '?';
+    }
+
+    /* ────────────────────────────────────────────────
+       5-3. 궁합 — 일주(日干+日支) 기반
+       ──────────────────────────────────────────────── */
+    function getCompatibility(saju) {
+      const dayStem = CHEONGAN[saju.day.stem];
+      const dayBranch = JIJI[saju.day.branch];
+
+      const harmonyStem = STEM_PAIR_HARMONY[dayStem];      // 천간합
+      const clashStem   = STEM_PAIR_CLASH[dayStem];        // 천간충
+      const samhap      = BRANCH_SAMHAP[dayBranch] || [];  // 삼합 지지
+      const clashBranch = BRANCH_CLASH[dayBranch];          // 충 지지
+
+      const goodList = [];
+      if (harmonyStem) goodList.push(`${harmonyStem}${samhap[0] || ''}일주`);
+      if (samhap[0]) goodList.push(`${harmonyStem || dayStem}${samhap[0]}일주`);
+      if (samhap[1]) goodList.push(`${harmonyStem || dayStem}${samhap[1]}일주`);
+
+      const badList = [];
+      if (clashStem)   badList.push(`${clashStem}${clashBranch || ''}일주`);
+      if (clashBranch) badList.push(`${dayStem}${clashBranch}일주`);
+
+      return {
+        harmonyStem, clashStem, samhap, clashBranch,
+        good: [...new Set(goodList)].slice(0,3),
+        bad:  [...new Set(badList)].slice(0,2),
+      };
+    }
+
+    /* ────────────────────────────────────────────────
+       5-5. 신살(神煞) 자동 추출
+       ──────────────────────────────────────────────── */
+    function findShinsal(saju) {
+      const dayStem   = CHEONGAN[saju.day.stem];
+      const dayBranch = JIJI[saju.day.branch];
+      const yearBranch= JIJI[saju.year.branch];
+      const pillars   = [saju.year, saju.month, saju.day, saju.hour].filter(Boolean);
+      const branches  = pillars.map(p => JIJI[p.branch]);
+      const positions = ['년지','월지','일지','시지'].slice(0, pillars.length);
+
+      const found = [];
+
+      // 천을귀인 — 일간 기준, 사주 어디든 해당 지지가 있으면
+      (CHEONUL[dayStem] || []).forEach(b => {
+        const idx = branches.indexOf(b);
+        if (idx >= 0) found.push({
+          name:'천을귀인 (天乙貴人)', emoji:'🪽', kind:'길',
+          at: positions[idx],
+          desc:`사주 최고의 길성. 평생 한 번씩 ‘운명을 바꾸는 귀인’이 나타나는 사주예요. ${b}(${JIJI_HAN[JIJI.indexOf(b)]})에 박혀 있어요.`,
+        });
+      });
+
+      // 문창귀인 — 일간 기준
+      const mc = MUNCHANG[dayStem];
+      if (mc) {
+        const idx = branches.indexOf(mc);
+        if (idx >= 0) found.push({
+          name:'문창귀인 (文昌貴人)', emoji:'📖', kind:'길',
+          at: positions[idx],
+          desc:`학문·시험·문서운에 강력한 길성. 자격증·고시·학위 도전이 잘 풀려요.`,
+        });
+      }
+
+      // 도화·역마·화개 — 년지/일지 삼합 그룹 기준
+      const groups = new Set([samhapGroup(yearBranch), samhapGroup(dayBranch)].filter(Boolean));
+      groups.forEach(g => {
+        const dh = DOHWA_BY_GROUP[g];
+        const yk = YEOKMA_BY_GROUP[g];
+        const hg = HWAGAE_BY_GROUP[g];
+        if (dh && branches.includes(dh)) {
+          const idx = branches.indexOf(dh);
+          found.push({
+            name:'도화살 (桃花殺)', emoji:'🌸', kind:'중립',
+            at: positions[idx],
+            desc:`이성에게 끌리는 매력의 별. 인기·예술 감각·연애운이 강해요. 단, 과하면 구설 주의.`,
+          });
+        }
+        if (yk && branches.includes(yk)) {
+          const idx = branches.indexOf(yk);
+          found.push({
+            name:'역마살 (驛馬殺)', emoji:'🛤️', kind:'중립',
+            at: positions[idx],
+            desc:`이동·여행·해외·이사가 잦은 별. 한 자리에 묶이면 답답해요. 활동량 많은 직업이 맞아요.`,
+          });
+        }
+        if (hg && branches.includes(hg)) {
+          const idx = branches.indexOf(hg);
+          found.push({
+            name:'화개살 (華蓋殺)', emoji:'🎨', kind:'중립',
+            at: positions[idx],
+            desc:`예술·종교·철학·고독의 별. 깊이 있는 통찰력과 영성이 있어요. 혼자만의 시간이 꼭 필요.`,
+          });
+        }
+      });
+
+      // 양인 — 일간 기준 (사주에 있으면)
+      const yi = YANGIN[dayStem];
+      if (yi) {
+        const idx = branches.indexOf(yi);
+        if (idx >= 0) found.push({
+          name:'양인 (羊刃)', emoji:'⚔️', kind:'주의',
+          at: positions[idx],
+          desc:`강력한 결단력과 카리스마의 별. 의사·군·경·운동선수 같은 “날카로움이 무기”인 직업에 어울려요. 단, 격한 감정 조절은 숙제.`,
+        });
+      }
+
+      // 백호살 / 괴강살 — 60갑자 매칭 (4기둥 어디든)
+      pillars.forEach((p, i) => {
+        const gj = CHEONGAN[p.stem] + JIJI[p.branch];
+        if (BAEKHO.includes(gj)) found.push({
+          name:'백호살 (白虎殺)', emoji:'🐯', kind:'주의',
+          at: positions[i],
+          desc:`강렬한 사건수의 별. 평범하지 않은 인생 굴곡을 통해 성장하는 영웅 사주. 활동력·도전 정신은 만렙.`,
+        });
+        if (GOIGANG.includes(gj)) found.push({
+          name:'괴강살 (魁罡殺)', emoji:'👑', kind:'중립',
+          at: positions[i],
+          desc:`카리스마·통솔력 폭발의 별. 극단적 성공 또는 극단적 좌절. 이름 알리는 직업이 어울려요.`,
+        });
+      });
+
+      return found;
+    }
+
+    /* ────────────────────────────────────────────────
+       5-6. 공망(空亡) 계산
+       ──────────────────────────────────────────────── */
+    function getGongmang(saju) {
+      // 일주 60갑자 인덱스
+      const idx = CHEONGAN.indexOf(CHEONGAN[saju.day.stem]); // 0~9
+      // 일주의 sexagenary index 다시 계산
+      let sexIdx = -1;
+      for (let i = 0; i < 60; i++) {
+        if (i % 10 === saju.day.stem && i % 12 === saju.day.branch) { sexIdx = i; break; }
+      }
+      const decade = Math.floor(sexIdx / 10);
+      const [b1, b2] = GONGMANG_BY_DECADE[decade];
+
+      // 사주 내 공망 지지 위치
+      const pillars   = [saju.year, saju.month, saju.day, saju.hour].filter(Boolean);
+      const positions = ['년지','월지','일지','시지'].slice(0, pillars.length);
+      const hits = [];
+      pillars.forEach((p, i) => {
+        const b = JIJI[p.branch];
+        if (b === b1 || b === b2) hits.push({ pos: positions[i], branch: b });
+      });
+
+      // 공망 영역 의미
+      const posMeaning = {
+        년지:'초년·조상·뿌리',
+        월지:'청년기·부모·형제·직장',
+        일지:'배우자·중년·내면',
+        시지:'말년·자녀·미래',
+      };
+
+      return {
+        gongmangBranches: [b1, b2],
+        hits,
+        meanings: hits.map(h => `${h.pos}(${posMeaning[h.pos]})`),
+      };
+    }
+
+    /* ────────────────────────────────────────────────
+       5-7. 십이운성(十二運星) — 4기둥 각각의 상태
+       ──────────────────────────────────────────────── */
+    function getSipyi(saju) {
+      const dayStem = CHEONGAN[saju.day.stem];
+      const table   = getSipyiTable(dayStem);
+      const pillars = [
+        { name:'년지', pillar: saju.year },
+        { name:'월지', pillar: saju.month },
+        { name:'일지', pillar: saju.day },
+        ...(saju.hour ? [{ name:'시지', pillar: saju.hour }] : []),
+      ];
+      return pillars.map(({ name, pillar }) => {
+        const branch = JIJI[pillar.branch];
+        const stage  = table[branch];
+        return { at: name, branch, stage, ...(SIPYI_MEANING[stage] || {}) };
+      });
+    }
+
+    /* ────────────────────────────────────────────────
+       5-8. 대운(大運) — 10년 단위 큰 흐름
+       ──────────────────────────────────────────────── */
+    function getDaewoon(saju, birthYear, gender) {
+      // 양/음 판단: 년간 음양 + 성별 → 순행/역행
+      // 양남(年干 양 + 남)·음녀 → 순행 / 음남·양녀 → 역행
+      const yangYear = STEM_YANG_FLAG[CHEONGAN[saju.year.stem]] === 1;
+      const forward  = (gender === 'male' && yangYear) || (gender === 'female' && !yangYear);
+
+      // 대운수: 절기 데이터 없으므로 평균 5세 가정 (데모 한계 안내)
+      const startAge = 5;
+
+      // 월주에서 한 칸씩 ±이동해 10개 대운 생성
+      const monthSIdx = saju.month.stem;
+      const monthBIdx = saju.month.branch;
+      const daewoon   = [];
+      for (let i = 1; i <= 10; i++) {
+        const step = forward ? i : -i;
+        const sIdx = ((monthSIdx + step) % 10 + 10) % 10;
+        const bIdx = ((monthBIdx + step) % 12 + 12) % 12;
+        daewoon.push({
+          ageFrom: startAge + (i - 1) * 10,
+          ageTo:   startAge + i * 10 - 1,
+          stem: CHEONGAN[sIdx],
+          branch: JIJI[bIdx],
+          stemEl: STEM_ELEMENT[sIdx],
+          branchEl: BRANCH_ELEMENT[bIdx],
+          ganji: CHEONGAN[sIdx] + JIJI[bIdx],
+        });
+      }
+
+      // 현재 대운 인덱스 (2026 기준)
+      const ageNow = 2026 - birthYear + 1;
+      let currentIdx = -1;
+      for (let i = 0; i < daewoon.length; i++) {
+        if (ageNow >= daewoon[i].ageFrom && ageNow <= daewoon[i].ageTo) {
+          currentIdx = i; break;
+        }
+      }
+      return { daewoon, currentIdx, forward, ageNow, startAge };
+    }
+
+    /* ────────────────────────────────────────────────
+       5-9. 용신(用神) — 사주 강약 판단 + 부족한 오행 추천
+       ──────────────────────────────────────────────── */
+    function getYongshin(saju, elements, stars) {
+      const dayEl = STEM_ELEMENT[saju.day.stem];
+      const monthEl = BRANCH_ELEMENT[saju.month.branch];
+      const dayBranchEl = BRANCH_ELEMENT[saju.day.branch];
+
+      // 신강·신약 판단 (간단판)
+      // 일간을 도와주는 오행(인성+비겁) vs 빼주는 오행(식상+재성+관성)
+      const helpers   = stars.비겁 + stars.인성;
+      const drainers  = stars.식상 + stars.재성 + stars.관성;
+
+      // 월지 득령 보너스 (월지가 인성/비겁이면 +1)
+      const monthHelp = (monthEl === dayEl || ELEMENT_GENERATE[monthEl] === dayEl);
+      const score = helpers + (monthHelp ? 1 : 0) - drainers;
+
+      let bodyStrength, yongshin, yongshinReason;
+      if (score >= 1) {
+        bodyStrength = '신강';
+        // 신강이면 식상/재성/관성 중 사주에 적게 있는 것을 보충
+        const candidates = ['식상','재성','관성'];
+        const least = candidates.sort((a,b) => stars[a] - stars[b])[0];
+        yongshin = stars.map[least];
+        yongshinReason = `일간 ${CHEONGAN[saju.day.stem]}이(가) 강한 신강 사주. 강한 기운을 빼주는 <b>${least}(${ELEMENT_INFO[yongshin].emoji}${yongshin})</b>이(가) 용신이에요.`;
+      } else {
+        bodyStrength = '신약';
+        // 신약이면 인성/비겁 중 부족한 것을 보충
+        const candidates = ['인성','비겁'];
+        const least = candidates.sort((a,b) => stars[a] - stars[b])[0];
+        yongshin = stars.map[least];
+        yongshinReason = `일간 ${CHEONGAN[saju.day.stem]}이(가) 다소 약한 신약 사주. 도와주는 <b>${least}(${ELEMENT_INFO[yongshin].emoji}${yongshin})</b>이(가) 용신이에요.`;
+      }
+
+      // 부족한 오행 (사주에 0인 오행)
+      const missing = Object.entries(elements).filter(([k,v])=>v===0).map(([k])=>k);
+
+      // 보완 방향·색·음식
+      const ELEMENT_GUIDE = {
+        목: { dir:'동쪽 🧭', color:'초록·연두', food:'잎채소·신맛(레몬·식초)', activity:'산책·등산·식물 키우기' },
+        화: { dir:'남쪽 🧭', color:'빨강·핑크',   food:'쓴맛(커피·다크초콜릿)·매운맛', activity:'운동·노래·발표·SNS' },
+        토: { dir:'중앙·남서·북동',  color:'노랑·베이지', food:'단맛·곡물·뿌리채소',         activity:'명상·정원 가꾸기·자원봉사' },
+        금: { dir:'서쪽 🧭', color:'화이트·실버', food:'매운맛·견과·생선',                 activity:'정리정돈·필라테스·기록' },
+        수: { dir:'북쪽 🧭', color:'네이비·블루', food:'짠맛·해산물·검은 음식',             activity:'수영·독서·여행·명상' },
+      };
+      const guide = ELEMENT_GUIDE[yongshin];
+
+      return { bodyStrength, score, yongshin, yongshinReason, missing, guide };
+    }
+
+    /* ────────────────────────────────────────────────
+       5-10. 4기둥 자리 의미
+       ──────────────────────────────────────────────── */
+    function getFourPillarMeaning(saju) {
+      return [
+        {
+          at:'년주', pillar: saju.year, role:'조상·뿌리·초년기 (1~20세)',
+          emoji:'🌳',
+          hint:'가족의 기운, 어린 시절의 환경이 보여요.',
+        },
+        {
+          at:'월주', pillar: saju.month, role:'부모·형제·청년기·직장 (20~40세)',
+          emoji:'🏠',
+          hint:'부모님·형제·사회생활 초입에서의 흐름이 담겨 있어요.',
+        },
+        {
+          at:'일주', pillar: saju.day, role:'나·배우자·중년기 (40~60세)',
+          emoji:'💜',
+          hint:'일간은 나, 일지는 배우자 자리예요. 인생 후반 흐름의 핵심.',
+        },
+        ...(saju.hour ? [{
+          at:'시주', pillar: saju.hour, role:'자녀·말년기 (60세~)',
+          emoji:'⭐',
+          hint:'자녀운·노후의 안정·인생의 마지막 무대가 보이는 자리.',
+        }] : []),
+      ];
+    }
+
+    /* ────────────────────────────────────────────────
+       5-4. 카테고리별 스토리 빌더 (단아쌤 톤)
+       ──────────────────────────────────────────────── */
+    function buildStories(saju, elements, stars, year, year2026, input) {
+      const dayStem  = CHEONGAN[saju.day.stem];
+      const deep     = DAY_STEM_DEEP[dayStem];
+      const dayEl    = STEM_ELEMENT[saju.day.stem];
+      const yearAnimal = JIJI_ANIMAL[saju.year.branch];
+      const userAge = year2026.year - input.year + 1; // 한국식 나이 (만나이 기준 살짝 다름)
+
+      // 강한/약한 오행
+      const maxEl = Object.entries(elements).sort((a,b)=>b[1]-a[1])[0][0];
+      const minEl = Object.entries(elements).sort((a,b)=>a[1]-b[1])[0][0];
+      const missingEls = Object.entries(elements).filter(([k,v])=>v===0).map(([k])=>k);
+      const missingTxt = missingEls.length
+        ? missingEls.map(e=>`${ELEMENT_INFO[e].emoji}${e}(${ELEMENT_INFO[e].label})`).join('·')
+        : '없음 (오행이 골고루 갖춰진 사주!)';
+
+      /* === 1. 사주 한 문장 === */
+      const headlineHook = (() => {
+        if (missingEls.length >= 2)
+          return `${missingTxt}이(가) 비어있다고요? 그 빈자리, 사실은 당신의 매력 포인트!`;
+        if (elements[maxEl] >= 4)
+          return `${ELEMENT_INFO[maxEl].emoji} ${maxEl} 기운 폭주! ${deep.nickname} 위에 ${maxEl}이(가) 가득한 사주`;
+        return `한쪽으로 치우치지 않은 균형형, ${deep.nickname} ${deep.avatar} 타입`;
+      })();
+
+      const intro = {
+        chapter: 1,
+        emoji: '🌌',
+        title: '단아쌤이 본 당신의 사주',
+        hook:  headlineHook,
+        body:  [
+          `${input.year}년 ${input.month}월 ${input.day}일생, ${yearAnimal.split('')[1]}띠 ${deep.avatar} <b>${dayStem}(${CHEONGAN_HAN[saju.day.stem]})</b> 일간이에요.`,
+          `${deep.oneLine}. ${deep.story}`,
+          `당신을 한 단어로 요약하면 — <b class="text-candy-peach">${deep.keyword.join(' · ')}</b>. 그게 당신을 가장 잘 설명해주는 단어들이에요.`,
+        ],
+        tip: `가장 강한 기운은 <b>${ELEMENT_INFO[maxEl].emoji} ${maxEl}</b>, 가장 약한 기운은 <b>${ELEMENT_INFO[minEl].emoji} ${minEl}</b>예요. 부족한 기운을 색깔·방향·사람으로 채우는 게 운을 여는 열쇠랍니다.`,
+      };
+
+      /* === 2. 올해(2026) 운세 === */
+      const rel2026 = relationToDay(saju.day.stem, year2026.stemEl);
+      const yr2026Hook = (() => {
+        if (rel2026 === '재성') return `💰 “${year2026.ganji}” 돈이 들어올 자리, 잡을 준비 됐어요?`;
+        if (rel2026 === '관성') return `🎖️ “${year2026.ganji}” 직장·승진·자리가 움직이는 한 해!`;
+        if (rel2026 === '식상') return `🎤 “${year2026.ganji}” 표현하고 펼치는 1년, 무대를 만들어요!`;
+        if (rel2026 === '인성') return `📚 “${year2026.ganji}” 공부·자격·문서운이 함께 오는 해!`;
+        return `🪞 “${year2026.ganji}” 나 자신과 마주하는 자기성찰의 한 해`;
+      })();
+      const yr2026Body = (() => {
+        const lines = [];
+        lines.push(`2026년은 <b>${year2026.ganji}</b>, ${year2026.animal} 띠의 해예요. 오행으로는 <b class="${ELEMENT_INFO[year2026.stemEl].text}">${year2026.stemEl}</b>+<b class="${ELEMENT_INFO[year2026.branchEl].text}">${year2026.branchEl}</b>의 기운이 가득해요.`);
+        if (rel2026 === '재성') {
+          lines.push(`당신의 일간 <b>${dayStem}</b>에게 2026년은 <b class="text-candy-peach">재성(財星)</b>이 오는 해예요. 돈·이성·기회가 동시에 들어오니, 가만히 기다리지 말고 <b>제안서 한 장이라도 먼저 던지는 사람</b>이 다 가져가요.`);
+          lines.push(`단, “들어온 만큼 빨리 빠지는” 위험도 함께. 큰 지출·대출·도박은 금물! 작게 시도하고 빠르게 회수하는 전략이 답이에요.`);
+        } else if (rel2026 === '관성') {
+          lines.push(`<b class="text-candy-peach">관성(官星)</b>이 오는 해. 직장에서 책임이 늘고, 자리가 바뀌고, 사람들이 당신에게 “리더”라는 기대를 걸어요. 평소보다 무거워질 수 있지만 그게 곧 성장이에요.`);
+          lines.push(`연애 중이라면 결혼·동거 얘기가 진지하게 나올 시기. 솔로라면 “진지한 인연”이 들어올 가능성이 높아요.`);
+        } else if (rel2026 === '식상') {
+          lines.push(`<b class="text-candy-peach">식상(食傷)</b>이 오는 해. 안에 쌓인 것을 “꺼내야” 운이 풀려요. SNS·강의·콘텐츠·작품·발표 — 뭐든 ‘바깥으로 내놓는 활동’을 시작하세요.`);
+          lines.push(`다만 입조심! 식상 강한 해엔 말실수로 구설이 생기기 쉬워요. 글로 쓰고, 한 번 더 검토하고 올리세요.`);
+        } else if (rel2026 === '인성') {
+          lines.push(`<b class="text-candy-peach">인성(印星)</b>이 오는 해. 공부·자격증·계약·부동산 문서 — 종이 한 장이 당신의 인생을 바꾸는 해예요.`);
+          lines.push(`이전 직장·관계로 돌아가고 싶은 마음이 들 수도. 단순한 회귀가 아니라 “업그레이드된 복귀”라면 OK.`);
+        } else {
+          lines.push(`<b class="text-candy-peach">비겁(比劫)</b>의 해. 친구·동료·형제와 함께하는 일이 많아져요. 의리 지키며 같이 가면 잘 풀리지만, 동업·금전거래는 칼같이 선 긋기!`);
+          lines.push(`자존심이 평소보다 세져서 자칫 갈등 빈도가 올라가요. “이긴다 vs 이긴 척한다” 사이에서 한 발 물러서는 게 진짜 승리.`);
+        }
+        lines.push(`<b>${userAge}세</b>의 당신에게 2026년은 “지금 안 움직이면 후회할” 타이밍이에요. 작은 한 걸음이라도 시작해보세요.`);
+        return lines;
+      })();
+
+      const year2026Section = {
+        chapter: 2,
+        emoji: '☀️',
+        title: '2026년, 당신의 한 해',
+        hook:  yr2026Hook,
+        body:  yr2026Body,
+        tip:   (() => {
+          if (rel2026 === '재성') return '💡 매달 5일·15일·25일에 작은 매출 행동을 반복하세요. 영업·계약·세일즈 약속은 오전이 베스트.';
+          if (rel2026 === '관성') return '💡 명함을 새로 파세요. 자기소개를 정리하고, 가까이 두는 사람을 한 단계 “격상”시키세요.';
+          if (rel2026 === '식상') return '💡 SNS 계정 하나 새로 열어보세요. 부캐로 시작해도 좋아요. 콘텐츠가 곧 인맥이 되는 한 해예요.';
+          if (rel2026 === '인성') return '💡 학원·강의·자격증을 하나 등록하세요. 책상 위에 늘 책 한 권을 두는 게 핵심.';
+          return '💡 “나 혼자 다 하기”를 멈추세요. 동료에게 맡기고 시스템화하면 운이 두 배로 들어와요.';
+        })(),
+      };
+
+      /* === 3. 연애운 === */
+      const loveBranchClash = saju.day.branch === BRANCH_CLASH[JIJI[saju.day.branch]];
+      const haveSpouseStar = (input.gender === 'male' ? stars.재성 : stars.관성) >= 1;
+      const loveHook = (() => {
+        if ((input.gender === 'male' ? stars.재성 : stars.관성) === 0)
+          return `💔 “배우자 자리가 안 보이는데요?” 안 보이는 게 아니라, 늦게 트이는 거예요`;
+        if ((input.gender === 'male' ? stars.재성 : stars.관성) >= 3)
+          return `💘 연애운 풍년! 단, 들어오는 사람이 많은 만큼 ‘진짜’를 골라내는 안목이 필요해요`;
+        return `💕 ${deep.nickname} ${deep.avatar} 스타일의 사랑, 이래서 인기가 있구나`;
+      })();
+
+      const loveBody = (() => {
+        const arr = [];
+        arr.push(deep.loveCore);
+        const need = input.gender === 'male' ? '재성' : '관성';
+        const needEl = stars.map[need];
+        if (stars[need] === 0) {
+          arr.push(`사주에 <b>${need}(${ELEMENT_INFO[needEl].emoji}${needEl})</b>이(가) 없어요. 연애가 “일찍 활활” 타기보단 <b>30대 중반 이후</b> 진짜 인연이 자리 잡는 스타일이에요. 너무 조급해하지 마세요.`);
+          arr.push(`만남의 기회를 늘리려면 <b>${ELEMENT_INFO[needEl].emoji}${needEl} 기운</b>을 일상에 들이세요. 색깔(${needEl==='화'?'빨강·핑크':needEl==='수'?'네이비·블루':needEl==='목'?'초록':needEl==='토'?'베이지·노랑':'화이트·실버'})·공간·사람.`);
+        } else if (stars[need] >= 3) {
+          arr.push(`이성운이 워낙 강해서 “들이대는 사람이 많아 피곤”한 사주예요. 골라낼 줄 아는 ‘기준 노트’를 머릿속에 미리 적어두세요.`);
+          arr.push(`결혼은 한 번에 결정하지 말고, <b>최소 3계절</b>은 같이 보내보고 결정하기. 환절기마다 다른 모습이 보여야 진짜를 알 수 있어요.`);
+        } else {
+          arr.push(`연애가 너무 들끓지도, 메말라 있지도 않은 안정적 사주예요. <b>${deep.matchHint.split('.')[0]}</b> 같은 사람을 만나면 평탄하게 잘 흘러가요.`);
+          arr.push(`다만 평소 표현이 적은 편이라면, 좋아한다는 말을 <b>“하루 한 번”</b>만 더 해도 관계의 온도가 확 달라져요.`);
+        }
+        return arr;
+      })();
+
+      const loveSection = {
+        chapter: 3,
+        emoji: '💕',
+        title: '연애운 — 당신의 사랑 시그니처',
+        hook: loveHook,
+        body: loveBody,
+        tip: `💡 ${deep.matchHint}`,
+      };
+
+      /* === 4. 재물운 === */
+      const wealthHook = (() => {
+        if (stars.재성 === 0) return `🪙 재성이 0개? “돈이 안 들어온다”가 아니라 <b>“식상으로 만들어 써야 돈이 되는 사주”</b>예요`;
+        if (stars.재성 >= 3) return `💰 재물복 만렙! 단, 들어오는 만큼 새지 않게 그릇을 단단히`;
+        return `💸 ${deep.nickname}형 돈복 — 큰 한 방보단 ‘쌓아두는’ 결이에요`;
+      })();
+      const wealthBody = (() => {
+        const arr = [];
+        arr.push(deep.wealthCore);
+        if (stars.재성 === 0 && stars.식상 >= 1) {
+          arr.push(`재성은 없지만 <b>식상(${ELEMENT_INFO[stars.map.식상].emoji}${stars.map.식상})</b>이 있어요. 즉, “재능·콘텐츠·기술”로 돈을 만들어내는 타입. 직장보단 <b>본인 이름값</b>으로 단가를 올리는 게 정답이에요.`);
+        } else if (stars.재성 >= 3) {
+          arr.push(`재성이 강해 큰돈이 쉽게 들어오지만, “들어온 돈 = 내 돈”이 아니에요. 일정 비율은 <b>부동산·연금·예금</b>으로 잠그고, 나머지로 굴리세요.`);
+        } else {
+          arr.push(`재성과 다른 십성의 균형이 잡혀 있어요. <b>안정적 본업 + 작은 부업</b>의 투트랙이 베스트. 양쪽이 서로의 안전망이 되어줘요.`);
+        }
+        if (stars.비겁 >= 3) {
+          arr.push(`⚠️ 비겁이 강한 편이라 <b>친구·동업·금전대여</b>에서 손실 가능성이 있어요. ‘차용증·계약서’ 안 쓰면 운이 새요!`);
+        } else {
+          arr.push(`재테크 공부를 1주에 30분이라도 하세요. ${dayStem}일간은 “알고 굴릴 때” 가장 잘 불어나요.`);
+        }
+        return arr;
+      })();
+      const wealthSection = {
+        chapter: 4,
+        emoji: '💰',
+        title: '재물운 — 돈이 들어오는 길',
+        hook: wealthHook,
+        body: wealthBody,
+        tip: `💡 행운 지갑 색은 <b>${dayEl==='목'?'초록·연두':dayEl==='화'?'빨강·핑크':dayEl==='토'?'노랑·베이지':dayEl==='금'?'화이트·실버':'네이비·블루'}</b>. 지갑은 길게 펼쳐지는 장지갑형이 사주적으로 더 좋아요.`,
+      };
+
+      /* === 5. 사업운 === */
+      const businessHook = (() => {
+        if (stars.식상 >= 3 && stars.재성 >= 1) return `🚀 사업 사주 만렙! “직장 다닐 팔자 아니에요”가 진짜인 케이스`;
+        if (stars.관성 >= 3) return `💼 사장보다 ‘조직의 임원·전문가’가 더 어울려요`;
+        return `🏪 ${deep.nickname}형 사업 스타일 — 한 우물을 깊게 파는 사장`;
+      })();
+      const businessBody = (() => {
+        const arr = [];
+        arr.push(deep.businessCore);
+        if (stars.식상 >= 3 && stars.재성 >= 1) {
+          arr.push(`<b>식상생재(食傷生財)</b> 구조가 보여요. “내가 만든 것 → 돈”의 흐름이 자연스러운 사주. 1인 사업·콘텐츠 사업·온라인 셀러로 시작해 점점 키우는 게 최적 루트.`);
+          arr.push(`다만 “하고 싶은 게 너무 많아” 분산되기 쉬워요. 한 해엔 <b>핵심 사업 1개 + 실험 1개</b>까지만! 더 벌리면 둘 다 흐려져요.`);
+        } else if (stars.관성 >= 3 && stars.식상 === 0) {
+          arr.push(`사업보다 <b>조직 안에서의 영향력</b>이 더 크게 나오는 사주예요. 굳이 창업할 필요 없어요. 지금 자리에서 “나만의 전문성”을 한 단계 올리는 게 더 큰 돈이 됩니다.`);
+          arr.push(`꼭 창업하고 싶다면 <b>파트너 사업</b>으로! 단독보다 둘 이상의 구조가 안전해요.`);
+        } else {
+          arr.push(`사업·직장 둘 다 가능한 균형형. 어느 쪽을 택하든 <b>“내 이름값”을 키우는 방향</b>이면 운이 따라와요.`);
+          arr.push(`작게 시작해 3년 안에 매출 흐름을 확인하세요. 3년이 사업의 첫 분기점이에요.`);
+        }
+        return arr;
+      })();
+      const businessSection = {
+        chapter: 5,
+        emoji: '💼',
+        title: '사업·직장운 — 당신의 자리',
+        hook: businessHook,
+        body: businessBody,
+        tip: `💡 ${deep.careerCore}`,
+      };
+
+      /* === 6. 학업운 === */
+      const studyHook = (() => {
+        if (stars.인성 >= 3) return `📚 인성 만렙! “책상 앞 엉덩이의 신” 사주`;
+        if (stars.인성 === 0 && stars.식상 >= 2) return `🎨 책으로만 공부하지 마세요. <b>몸으로·말로</b> 익혀야 머리에 박혀요`;
+        return `🧠 ${deep.nickname}형 공부 스타일`;
+      })();
+      const studyBody = (() => {
+        const arr = [];
+        arr.push(deep.studyCore);
+        if (stars.인성 >= 3) {
+          arr.push(`인성이 강해 <b>학위·자격증·전문 문서</b>에서 강점. 늦깎이 공부도 잘 어울려요. 30대·40대 진학·자격 도전도 망설이지 마세요.`);
+          arr.push(`반대로 “공부만 하고 못 써먹는” 함정도 조심. 배운 건 <b>3개월 안에 써먹기</b> 규칙을 만들어두세요.`);
+        } else if (stars.인성 === 0 && stars.식상 >= 2) {
+          arr.push(`인성이 없는 대신 식상이 받쳐줘요. 책을 읽기만 해선 안 박혀요. <b>요약 → 발표 → 누군가에게 설명</b>까지 가야 진짜 내 것이 됩니다.`);
+          arr.push(`강의·세미나·스터디 모임을 적극 활용! 가르치는 게 곧 공부예요.`);
+        } else {
+          arr.push(`공부의 “결과”보다 “환경”에 좌우되는 사주. 도서관·카페·내 방 셋팅, 같이 공부하는 친구 — 환경 셋업에 시간을 쓰세요.`);
+          arr.push(`시험운은 <b>${year2026.ganji}</b> 같은 인성·관성의 해에 특히 잘 풀려요.`);
+        }
+        return arr;
+      })();
+      const studySection = {
+        chapter: 6,
+        emoji: '📚',
+        title: '학업운 — 머리와 책의 관계',
+        hook: studyHook,
+        body: studyBody,
+        tip: `💡 공부 잘 되는 시간대: ${dayEl==='수'?'새벽 4~7시':dayEl==='목'?'오전 8~11시':dayEl==='화'?'오전 10시~정오':dayEl==='토'?'오후 2~5시':'밤 9시~자정'}. 그 시간대에 집중 블록을 두세요.`,
+      };
+
+      /* === 7. 궁합 === */
+      const compat = getCompatibility(saju);
+      const matchHook = `💑 단아쌤이 콕 짚어드리는 잘 맞는 사람 vs 조심할 사람`;
+      const matchBody = [
+        `당신의 일주는 <b>${dayStem}${JIJI[saju.day.branch]}일주 (${CHEONGAN_HAN[saju.day.stem]}${JIJI_HAN[saju.day.branch]})</b>. 이 한 글자에 “당신의 인연 코드”가 다 들어 있어요.`,
+        `${deep.matchHint}`,
+        `${compat.harmonyStem ? `천간 합으로 잘 맞는 짝꿍은 <b class="text-candy-peach">${compat.harmonyStem}(${CHEONGAN_HAN[CHEONGAN.indexOf(compat.harmonyStem)]}) 일간</b>이에요. 서로 부족한 부분을 채워주는 관계.` : ''}` +
+          `${compat.samhap.length ? ` 띠로는 <b>${compat.samhap.map(b=>JIJI_ANIMAL[JIJI.indexOf(b)]).join('·')}</b>띠와 삼합을 이뤄요.` : ''}`,
+        `${compat.clashStem ? `반대로 <b class="text-candy-peach">${compat.clashStem} 일간</b>은 천간 충` : ''}` +
+          `${compat.clashBranch ? `${compat.clashStem ? ', ' : ''}<b>${JIJI_ANIMAL[JIJI.indexOf(compat.clashBranch)]}띠</b>는 지지 충이 들어요. 같이 못 사는 건 아니지만, <b>대화 톤·돈 관리</b>를 따로 셋팅해 두는 게 평화의 비결.` : ''}`,
+      ];
+      const matchSection = {
+        chapter: 7,
+        emoji: '💑',
+        title: '궁합 — 잘 맞는 사람 vs 조심할 사람',
+        hook: matchHook,
+        body: matchBody.filter(Boolean),
+        tip: `💡 첫 만남에서 통하는 “나만의 키워드”는 <b>${deep.keyword.join(', ')}</b>. 이 단어에 반응하는 사람이 인연일 확률 높아요.`,
+        extra: {
+          good: compat.good,
+          bad:  compat.bad,
+        }
+      };
+
+      return [intro, year2026Section, loveSection, wealthSection, businessSection, studySection, matchSection];
+    }
+
+    /* ────────────────────────────────────────────────
+       6. 결과 렌더링
+       ──────────────────────────────────────────────── */
+    function el(tag, cls, html) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (html != null) e.innerHTML = html;
+      return e;
+    }
+
+    function renderPillar(label, pillar, withTime) {
+      if (!pillar) {
+        return `
+          <div class="pillar-card p-3 text-center opacity-60">
+            <div class="label-tag mb-2">${label}</div>
+            <div class="pillar-stem">?</div>
+            <div class="pillar-branch mt-1">?</div>
+            <div class="text-[10px] mt-2 text-mystic-200/60">시간 모름</div>
+          </div>`;
+      }
+      const stem   = CHEONGAN[pillar.stem];
+      const stemH  = CHEONGAN_HAN[pillar.stem];
+      const branch = JIJI[pillar.branch];
+      const branchH= JIJI_HAN[pillar.branch];
+      const stemEl = STEM_ELEMENT[pillar.stem];
+      const branchEl = BRANCH_ELEMENT[pillar.branch];
+      return `
+        <div class="pillar-card p-3 text-center">
+          <div class="label-tag mb-2">${label}</div>
+          <div class="pillar-stem stem-glow ${ELEMENT_INFO[stemEl].text}">${stem}</div>
+          <div class="text-[10px] mt-0.5 text-white/60">${stemH}</div>
+          <div class="pillar-branch mt-2 ${ELEMENT_INFO[branchEl].text}">${branch}</div>
+          <div class="text-[10px] mt-0.5 text-white/60">${branchH}</div>
+        </div>`;
+    }
+
+    function renderResult(input, saju, elements, fortune) {
+      const result = document.getElementById('result-section');
+      result.innerHTML = '';
+      result.classList.remove('hidden');
+
+      const dayStem = CHEONGAN[saju.day.stem];
+      const vibe = DAY_STEM_VIBE[dayStem];
+      const yearAnimal = JIJI_ANIMAL[saju.year.branch];
+
+      // (1) 인사 카드
+      const intro = el('div', 'glass rounded-3xl p-5 animate-pop-in');
+      intro.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="text-4xl animate-float-medium">🌸</div>
+          <div>
+            <div class="text-xs text-mystic-200/70 font-gowun">단아쌤의 별빛 통신</div>
+            <div class="font-jua text-lg leading-snug">
+              ${input.year}년 ${yearAnimal}띠 ${input.gender === 'male' ? '소년' : '소녀'},<br>
+              너의 보물상자가 열렸어 ✨
+            </div>
+          </div>
+        </div>
+      `;
+      result.appendChild(intro);
+
+      // (2) 사주 8글자 카드
+      const eight = el('div', 'glass rounded-3xl p-5 animate-pop-in');
+      eight.innerHTML = `
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-2xl">🎴</span>
+          <h3 class="font-jua text-lg">너의 사주 8글자</h3>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          ${renderPillar('시주', saju.hour, true)}
+          ${renderPillar('일주', saju.day)}
+          ${renderPillar('월주', saju.month)}
+          ${renderPillar('년주', saju.year)}
+        </div>
+        <p class="mt-4 text-[12px] text-mystic-100/75 text-center font-gowun leading-relaxed">
+          오른쪽 → 왼쪽 순서로 읽어요. 가장 가운데 큰 글자가 <b class="text-candy-peach">너 자신(일간)</b>이야!
+        </p>
+      `;
+      result.appendChild(eight);
+
+      // (3) 일간 캐릭터 카드
+      const personality = el('div', 'glass rounded-3xl p-5 fortune-card animate-pop-in');
+      personality.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="text-5xl animate-float-slow">💫</div>
+          <div class="flex-1">
+            <div class="text-xs text-mystic-200/70 mb-1">너의 캐릭터 · 일간(日干)</div>
+            <h3 class="font-jua text-xl mb-2">${vibe.title}</h3>
+            <p class="text-sm text-mystic-50/90 leading-relaxed font-gowun">${vibe.desc}</p>
+          </div>
+        </div>
+      `;
+      result.appendChild(personality);
+
+      // (4) 오행 분포 카드
+      const elDiv = el('div', 'glass rounded-3xl p-5 animate-pop-in');
+      const total = Object.values(elements).reduce((a,b)=>a+b,0);
+      const max = Math.max(...Object.values(elements), 1);
+      const order = ['목','화','토','금','수'];
+      elDiv.innerHTML = `
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-2xl">🌈</span>
+          <h3 class="font-jua text-lg">너의 오행 밸런스</h3>
+        </div>
+        <div class="space-y-3">
+          ${order.map(k => {
+            const info = ELEMENT_INFO[k];
+            const v = elements[k];
+            const pct = Math.round((v / max) * 100);
+            return `
+              <div>
+                <div class="flex justify-between text-[13px] mb-1">
+                  <span>${info.emoji} <b>${k}</b> <span class="text-mystic-200/60 text-xs">${info.label}</span></span>
+                  <span class="text-mystic-200/80">${v}개</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill ${info.cls}" style="width:${v === 0 ? 4 : pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+            <div class="text-mystic-200/70 mb-0.5">🔆 강한 기운</div>
+            <div class="font-bold">${fortune.strong}</div>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+            <div class="text-mystic-200/70 mb-0.5">🌙 약한 기운</div>
+            <div class="font-bold">${fortune.weak}</div>
+          </div>
+        </div>
+        <p class="mt-3 text-[11px] text-mystic-200/60 text-center font-gowun">
+          ${ELEMENT_INFO[fortune.max[0]].vibe} · ${fortune.max[0]}(이)가 너를 가장 많이 만들어가고 있어!
+        </p>
+      `;
+      result.appendChild(elDiv);
+
+      // (4.5) 십성(十星) 분포 미니 차트
+      const stars = getTenStars(saju, elements);
+      const tenStarLabels = ['비겁','식상','재성','관성','인성'];
+      const tenStarDesc = {
+        '비겁': '나·동료',
+        '식상': '표현·재능',
+        '재성': '돈·기회',
+        '관성': '직장·인연',
+        '인성': '학문·문서'
+      };
+      const tenStarCard = el('div', 'glass rounded-3xl p-5 animate-pop-in');
+      tenStarCard.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-2xl">⭐</span>
+          <h3 class="font-jua text-lg">십성(十星) — 인생 영역별 기운</h3>
+        </div>
+        <div class="grid grid-cols-5 gap-2">
+          ${tenStarLabels.map(k => `
+            <div class="ten-star-mini">
+              <span class="text-mystic-200/70 text-[10px]">${tenStarDesc[k]}</span>
+              <b class="text-candy-peach">${stars[k]}</b>
+              <span class="text-mystic-100/85 text-[12px]">${k}</span>
+            </div>
+          `).join('')}
+        </div>
+        <p class="mt-3 text-[11px] text-mystic-200/65 text-center font-gowun leading-relaxed">
+          숫자가 많을수록 그 영역의 기운이 강해요. 0이면 “이번 인생의 숙제” 영역이에요!
+        </p>
+      `;
+      result.appendChild(tenStarCard);
+
+      /* ────────────────────────────────────────
+         📖 단아쌤의 깊은 풀이 — 스토리텔링 챕터
+         ──────────────────────────────────────── */
+      const year2026 = getYearAnalysis(saju, elements, 2026);
+      const chapters = buildStories(saju, elements, stars, input.year, year2026, input);
+
+      // 섹션 구분선
+      const sectionTitle = el('div', 'story-section-title animate-pop-in');
+      sectionTitle.innerHTML = `
+        <span class="font-jua text-mystic-100 text-base px-3">
+          📖 단아쌤의 깊은 풀이
+        </span>
+      `;
+      result.appendChild(sectionTitle);
+
+      // 목차 칩
+      const toc = el('div', 'text-center animate-pop-in pb-1');
+      toc.innerHTML = `
+        <p class="text-[12px] text-mystic-200/65 mb-2 font-gowun">📚 일곱 챕터의 이야기</p>
+        ${chapters.map(c => `<span class="toc-chip">${c.emoji} ${c.title.split(' — ')[0]}</span>`).join('')}
+      `;
+      result.appendChild(toc);
+
+      // 챕터 카드들
+      chapters.forEach(ch => {
+        const card = el('article', 'chapter-card p-5 animate-pop-in');
+        card.innerHTML = `
+          <div class="flex items-center gap-2 mb-3">
+            <span class="chapter-num">Ch.${ch.chapter}</span>
+            <span class="text-2xl">${ch.emoji}</span>
+            <h3 class="font-jua text-lg leading-tight flex-1">${ch.title}</h3>
+          </div>
+          <div class="chapter-hook mb-4">${ch.hook}</div>
+          <div class="chapter-body">
+            ${ch.body.map(p => `<p>${p}</p>`).join('')}
+          </div>
+          ${ch.extra ? `
+            <div class="mt-4 p-3 rounded-2xl bg-white/5 border border-white/10">
+              ${ch.extra.good && ch.extra.good.length ? `
+                <div class="mb-2">
+                  <div class="text-[12px] text-mystic-200/75 mb-1">💚 잘 맞는 일주 예시</div>
+                  ${ch.extra.good.map(g => `<span class="pill-good">${g}</span>`).join('')}
+                </div>` : ''}
+              ${ch.extra.bad && ch.extra.bad.length ? `
+                <div>
+                  <div class="text-[12px] text-mystic-200/75 mb-1">⚠️ 살짝 조심할 일주</div>
+                  ${ch.extra.bad.map(b => `<span class="pill-bad">${b}</span>`).join('')}
+                </div>` : ''}
+            </div>` : ''}
+          <div class="chapter-tip mt-4">${ch.tip}</div>
+        `;
+        result.appendChild(card);
+      });
+
+      /* ────────────────────────────────────────
+         🔍 심화 사주 풀이 (Deep Analysis)
+         ──────────────────────────────────────── */
+      const deepTitle = el('div', 'story-section-title animate-pop-in');
+      deepTitle.innerHTML = `
+        <span class="font-jua text-mystic-100 text-base px-3">
+          🔍 심화 사주 풀이
+        </span>
+      `;
+      result.appendChild(deepTitle);
+
+      const deepIntro = el('p', 'text-center text-[12px] text-mystic-200/65 font-gowun animate-pop-in -mt-2 mb-1');
+      deepIntro.innerHTML = `사주명리의 깊은 6가지 시선으로 더 자세히 풀어드려요 ✨`;
+      result.appendChild(deepIntro);
+
+      const dayStemCh   = CHEONGAN[saju.day.stem];
+      const dayBranchCh = JIJI[saju.day.branch];
+      const iljuName    = dayStemCh + dayBranchCh;
+      const iljuInfo    = ILJU_PROFILE[iljuName] || { nick:'특별한 일주', vibe:'사주의 한 점에서 빛나는 당신만의 결.' };
+
+      // ── 심화 1: 60갑자 일주 해설 ──
+      const deep1 = el('div', 'chapter-card p-5 animate-pop-in');
+      deep1.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="chapter-num">심화 1</span>
+          <span class="text-2xl">🎴</span>
+          <h3 class="font-jua text-lg flex-1">${iljuName}일주 (${CHEONGAN_HAN[saju.day.stem]}${JIJI_HAN[saju.day.branch]}) — ${iljuInfo.nick}</h3>
+        </div>
+        <div class="chapter-hook mb-4">
+          60갑자 중 당신이 받은 한 글자 — <b>${iljuName}일주</b>의 결을 깊이 들여다봐요
+        </div>
+        <div class="chapter-body">
+          <p><b class="text-candy-peach">${iljuInfo.nick}</b> — ${iljuInfo.vibe}</p>
+          <p>일주는 사주의 <b>“나 자신”</b>을 가장 진하게 담은 두 글자예요. 천간 <b class="${ELEMENT_INFO[STEM_ELEMENT[saju.day.stem]].text}">${dayStemCh}(${CHEONGAN_HAN[saju.day.stem]})</b>은 겉으로 드러난 모습, 지지 <b class="${ELEMENT_INFO[BRANCH_ELEMENT[saju.day.branch]].text}">${dayBranchCh}(${JIJI_HAN[saju.day.branch]})</b>은 속마음과 배우자 자리를 의미해요.</p>
+          <p>같은 일간이라도 <b>지지가 무엇이냐</b>에 따라 운명의 결이 완전히 달라져요. 당신의 일주는 60갑자 중에서도 ${BAEKHO.includes(iljuName) ? '<b class="text-candy-peach">백호살이 박힌 강렬한 사주</b>' : GOIGANG.includes(iljuName) ? '<b class="text-candy-peach">괴강살로 카리스마가 폭발하는 사주</b>' : '특유의 결을 가진 사주'}예요.</p>
+        </div>
+        <div class="chapter-tip mt-4">💡 일주만으로도 인생의 절반은 읽혀요. 일지에 박힌 동물(${JIJI_ANIMAL[saju.day.branch]})은 당신의 ‘속마음 사인’이에요.</div>
+      `;
+      result.appendChild(deep1);
+
+      // ── 심화 2: 신살(神煞) ──
+      const shinsalList = findShinsal(saju);
+      const deep2 = el('div', 'chapter-card p-5 animate-pop-in');
+      deep2.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="chapter-num">심화 2</span>
+          <span class="text-2xl">⭐</span>
+          <h3 class="font-jua text-lg flex-1">신살(神煞) — 사주에 박힌 별표</h3>
+        </div>
+        <div class="chapter-hook mb-4">
+          ${shinsalList.length === 0
+            ? '특별한 신살은 없지만, 그 자체가 “안정·평탄”의 신호예요'
+            : `<b>${shinsalList.length}개</b>의 별이 당신 사주에 박혀 있어요 ✨`}
+        </div>
+        <div class="space-y-2">
+          ${shinsalList.length === 0
+            ? `<p class="text-sm text-mystic-100/80 font-gowun leading-relaxed">강한 신살이 없는 평탄형 사주예요. 큰 굴곡 없이 안정적으로 흘러가는 결. 단조롭게 느껴질 수 있지만, 그게 곧 “지구력”이라는 무기예요.</p>`
+            : shinsalList.map(s => `
+              <div class="rounded-2xl bg-white/6 border border-white/10 p-3">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xl">${s.emoji}</span>
+                  <b class="font-jua text-sm">${s.name}</b>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full ${s.kind==='길'?'bg-emerald-500/20 text-emerald-200':s.kind==='주의'?'bg-rose-500/20 text-rose-200':'bg-amber-500/20 text-amber-200'}">${s.kind==='길'?'길성':s.kind==='주의'?'주의':'중립'}</span>
+                  <span class="ml-auto text-[10px] text-mystic-200/65">${s.at}</span>
+                </div>
+                <p class="text-[13px] text-mystic-50/90 leading-relaxed font-gowun">${s.desc}</p>
+              </div>
+            `).join('')
+          }
+        </div>
+        <div class="chapter-tip mt-4">💡 천을귀인은 인생 위기 때 도와주는 사람으로 나타나요. 양인·백호는 “날카로운 일”에서 빛나는 무기예요.</div>
+      `;
+      result.appendChild(deep2);
+
+      // ── 심화 3: 공망(空亡) ──
+      const gm = getGongmang(saju);
+      const deep3 = el('div', 'chapter-card p-5 animate-pop-in');
+      deep3.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="chapter-num">심화 3</span>
+          <span class="text-2xl">🕳️</span>
+          <h3 class="font-jua text-lg flex-1">공망(空亡) — 비어있는 자리</h3>
+        </div>
+        <div class="chapter-hook mb-4">
+          당신의 공망 지지는 <b class="text-candy-peach">${gm.gongmangBranches.join('·')}</b>
+          ${gm.hits.length > 0 ? `, 사주에 <b>${gm.hits.length}자리</b> 박혀 있어요` : ', 사주에는 박혀 있지 않아요'}
+        </div>
+        <div class="chapter-body">
+          <p>공망은 “해당 영역의 기운이 비어 있어 노력해도 채워지지 않는” 자리예요. 그 영역에 욕심내기보다 <b>다른 자리로 에너지를 옮기는 것</b>이 답이에요.</p>
+          ${gm.hits.length > 0
+            ? `<p>당신의 사주에서 공망이 박힌 곳은 <b class="text-candy-peach">${gm.meanings.join(', ')}</b>이에요. 그 자리는 “인생의 숙제 자리”이지만, 동시에 <b>“집착 안 해도 되는 자유 자리”</b>이기도 해요.</p>`
+            : `<p>다행히 사주에는 공망이 박혀 있지 않아요. 큰 결핍 없이 골고루 흘러가는 사주.</p>`}
+          <p>공망 지지(${gm.gongmangBranches.join('·')})에 해당하는 띠의 사람과는 약속이 자주 어긋나거나 인연이 짧을 수 있어요. 굳이 사업·결혼을 그 띠로 정하지 않아도 돼요.</p>
+        </div>
+        <div class="chapter-tip mt-4">💡 공망의 본질은 “비어 있어서 자유로운 영역”. 손에서 놓으면 오히려 마음이 편해져요.</div>
+      `;
+      result.appendChild(deep3);
+
+      // ── 심화 4: 십이운성 ──
+      const sipyiArr = getSipyi(saju);
+      const deep4 = el('div', 'chapter-card p-5 animate-pop-in');
+      deep4.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="chapter-num">심화 4</span>
+          <span class="text-2xl">🌀</span>
+          <h3 class="font-jua text-lg flex-1">십이운성(十二運星) — 4기둥 에너지 단계</h3>
+        </div>
+        <div class="chapter-hook mb-4">
+          일간 <b>${dayStemCh}</b>이(가) 4기둥의 지지 위에서 각각 어떤 “생애 단계”에 있는지 봐요
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          ${sipyiArr.map(s => `
+            <div class="rounded-2xl bg-white/6 border border-white/10 p-3">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] text-mystic-200/70">${s.at} · ${s.branch}</span>
+                <span class="text-xl">${s.emoji || ''}</span>
+              </div>
+              <b class="font-jua text-base text-candy-peach">${s.stage}</b>
+              <p class="text-[12px] mt-1 text-mystic-50/85 leading-snug font-gowun">${s.desc || ''}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="chapter-tip mt-4">💡 일지(나의 속·배우자 자리)의 단계가 <b>${sipyiArr[2]?.stage || ''}</b>예요. 인생 후반부의 큰 색깔이 여기 담겨 있어요.</div>
+      `;
+      result.appendChild(deep4);
+
+      // ── 심화 5: 대운(10년 흐름) ──
+      const dwResult = getDaewoon(saju, input.year, input.gender);
+      const deep5 = el('div', 'chapter-card p-5 animate-pop-in');
+      deep5.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="chapter-num">심화 5</span>
+          <span class="text-2xl">🛤️</span>
+          <h3 class="font-jua text-lg flex-1">대운(大運) — 10년 단위 큰 흐름</h3>
+        </div>
+        <div class="chapter-hook mb-4">
+          ${dwResult.forward ? '순행(順行)' : '역행(逆行)'} 대운,
+          ${dwResult.currentIdx >= 0
+            ? `지금은 <b class="text-candy-peach">${dwResult.daewoon[dwResult.currentIdx].ganji} 대운</b>을 지나고 있어요`
+            : `대운 시작 전(0~${dwResult.startAge-1}세) 구간이에요`}
+        </div>
+        <p class="text-[12px] text-mystic-200/70 font-gowun mb-3 leading-relaxed">
+          ※ 정확한 대운수는 절기 기반으로 계산되어야 해요. 본 데모에서는 평균 ${dwResult.startAge}세 시작으로 근사 표시해요. 큰 흐름의 결을 잡는 용도로 활용하세요.
+        </p>
+        <div class="overflow-x-auto scrollbar-hidden">
+          <div class="flex gap-2 pb-1 min-w-max">
+            ${dwResult.daewoon.map((d, i) => `
+              <div class="min-w-[78px] rounded-xl p-2.5 text-center border ${i === dwResult.currentIdx ? 'border-candy-peach bg-candy-peach/15 shadow-lg' : 'border-white/15 bg-white/5'}">
+                <div class="text-[10px] text-mystic-200/70">${d.ageFrom}~${d.ageTo}세</div>
+                <div class="font-jua text-lg mt-1 ${ELEMENT_INFO[d.stemEl].text}">${d.stem}</div>
+                <div class="font-jua text-base ${ELEMENT_INFO[d.branchEl].text}">${d.branch}</div>
+                ${i === dwResult.currentIdx ? '<div class="text-[10px] mt-1 text-candy-peach font-bold">지금</div>' : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="chapter-tip mt-4">💡 대운은 인생이라는 큰 강의 ‘물줄기 방향’이에요. 한 운(10년) 안에서 사람이 바뀌어 보일 만큼 큰 변화가 와요. 옆으로 스크롤해서 미래까지 살펴보세요!</div>
+      `;
+      result.appendChild(deep5);
+
+      // ── 심화 6: 용신 + 보완법 ──
+      const ys = getYongshin(saju, elements, stars);
+      const deep6 = el('div', 'chapter-card p-5 animate-pop-in');
+      deep6.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="chapter-num">심화 6</span>
+          <span class="text-2xl">🧭</span>
+          <h3 class="font-jua text-lg flex-1">용신(用神) — 당신을 살리는 오행</h3>
+        </div>
+        <div class="chapter-hook mb-4">
+          ${ys.bodyStrength === '신강' ? '🔥 신강 사주' : '🌙 신약 사주'} · 당신을 살리는 오행은
+          <b class="text-candy-peach">${ELEMENT_INFO[ys.yongshin].emoji} ${ys.yongshin}(${ELEMENT_INFO[ys.yongshin].label})</b>
+        </div>
+        <div class="chapter-body">
+          <p>${ys.yongshinReason}</p>
+          ${ys.missing.length > 0 ? `<p>또 사주에 <b class="text-candy-peach">${ys.missing.map(m=>`${ELEMENT_INFO[m].emoji}${m}`).join('·')}</b> 기운이 비어 있어요. 그 부분을 일상에서 보충하면 운이 풀려요.</p>` : ''}
+          <p>용신을 일상에 들이는 방법:</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-3 text-[13px]">
+          <div class="rounded-xl bg-white/6 border border-white/10 p-3">
+            <div class="text-mystic-200/70 mb-0.5">🧭 방향</div>
+            <div class="font-bold">${ys.guide.dir}</div>
+          </div>
+          <div class="rounded-xl bg-white/6 border border-white/10 p-3">
+            <div class="text-mystic-200/70 mb-0.5">🎨 색</div>
+            <div class="font-bold">${ys.guide.color}</div>
+          </div>
+          <div class="rounded-xl bg-white/6 border border-white/10 p-3">
+            <div class="text-mystic-200/70 mb-0.5">🍽️ 음식</div>
+            <div class="font-bold">${ys.guide.food}</div>
+          </div>
+          <div class="rounded-xl bg-white/6 border border-white/10 p-3">
+            <div class="text-mystic-200/70 mb-0.5">🏃 활동</div>
+            <div class="font-bold">${ys.guide.activity}</div>
+          </div>
+        </div>
+        <div class="chapter-tip mt-4">💡 ${ys.bodyStrength === '신강' ? '신강 사주는 “빼는” 기운으로 균형. 너무 강한 자아를 풀어줄 활동·표현이 답이에요.' : '신약 사주는 “채우는” 기운으로 균형. 충분히 쉬고 인성·관계로 에너지를 받으세요.'}</div>
+      `;
+      result.appendChild(deep6);
+
+      // ── 심화 7: 4기둥의 의미 ──
+      const fpm = getFourPillarMeaning(saju);
+      const deep7 = el('div', 'chapter-card p-5 animate-pop-in');
+      deep7.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="chapter-num">심화 7</span>
+          <span class="text-2xl">🏠</span>
+          <h3 class="font-jua text-lg flex-1">4기둥의 자리 의미</h3>
+        </div>
+        <div class="chapter-hook mb-4">
+          시·일·월·년 — 네 기둥은 각각 인생의 <b>다른 무대</b>를 담고 있어요
+        </div>
+        <div class="space-y-2">
+          ${fpm.map(p => {
+            const stem = CHEONGAN[p.pillar.stem], branch = JIJI[p.pillar.branch];
+            const stemEl = STEM_ELEMENT[p.pillar.stem], branchEl = BRANCH_ELEMENT[p.pillar.branch];
+            return `
+              <div class="rounded-2xl bg-white/6 border border-white/10 p-3 flex items-center gap-3">
+                <div class="text-3xl">${p.emoji}</div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-0.5">
+                    <span class="text-[12px] text-mystic-200/75">${p.at}</span>
+                    <b class="font-jua ${ELEMENT_INFO[stemEl].text}">${stem}</b><b class="font-jua ${ELEMENT_INFO[branchEl].text}">${branch}</b>
+                  </div>
+                  <div class="text-[12px] text-mystic-100/85 font-gowun">${p.role}</div>
+                  <div class="text-[11px] text-mystic-200/70 font-gowun leading-snug mt-0.5">${p.hint}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="chapter-tip mt-4">💡 일주(나) 기준으로 월주(부모)·년주(조상)는 “받은 것”, 시주(자녀)는 “물려주는 것”이에요.</div>
+      `;
+      result.appendChild(deep7);
+
+      // 마무리 구분
+      const closingTitle = el('div', 'story-section-title animate-pop-in');
+      closingTitle.innerHTML = `
+        <span class="font-jua text-mystic-100 text-base px-3">
+          🎁 마무리 한 줄
+        </span>
+      `;
+      result.appendChild(closingTitle);
+
+      // (5) 운세 3종 세트
+      const fortuneCards = [
+        { emoji: '💞', title: '연애운', body: fortune.love,   gradient: 'from-candy-pink/30 to-mystic-400/30' },
+        { emoji: '🚀', title: '직업·적성', body: fortune.career, gradient: 'from-candy-sky/30 to-mystic-500/30' },
+        { emoji: '🪙', title: '재물운', body: fortune.wealth, gradient: 'from-candy-peach/30 to-mystic-400/30' },
+      ];
+
+      const fGrid = el('div', 'space-y-3 animate-pop-in');
+      fGrid.innerHTML = `
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-2xl">🔮</span>
+          <h3 class="font-jua text-lg">단아쌤의 운세 카드</h3>
+        </div>
+      `;
+      fortuneCards.forEach(f => {
+        const c = el('div', `fortune-card rounded-3xl p-5 border border-white/15 bg-gradient-to-br ${f.gradient}`);
+        c.style.backdropFilter = 'blur(12px)';
+        c.innerHTML = `
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-2xl">${f.emoji}</span>
+            <span class="font-jua text-base">${f.title}</span>
+          </div>
+          <p class="text-sm leading-relaxed font-gowun text-white/95">${f.body}</p>
+        `;
+        fGrid.appendChild(c);
+      });
+      result.appendChild(fGrid);
+
+      // (6) 오늘의 행운 한 줄
+      const luckyColors = {
+        목: '연두색·초록색', 화: '빨강·핑크', 토: '베이지·노랑',
+        금: '화이트·실버',   수: '네이비·블루'
+      };
+      const luckyNums = { 목:[3,8], 화:[2,7], 토:[5,0], 금:[4,9], 수:[1,6] };
+      const myEl = STEM_ELEMENT[saju.day.stem];
+
+      const lucky = el('div', 'glass rounded-3xl p-5 animate-pop-in');
+      lucky.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-2xl">🎁</span>
+          <h3 class="font-jua text-lg">너만의 행운 아이템</h3>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-sm">
+          <div class="rounded-2xl bg-white/8 border border-white/15 p-3">
+            <div class="text-[11px] text-mystic-200/70 mb-1">🎨 행운의 색</div>
+            <div class="font-bold">${luckyColors[myEl]}</div>
+          </div>
+          <div class="rounded-2xl bg-white/8 border border-white/15 p-3">
+            <div class="text-[11px] text-mystic-200/70 mb-1">🔢 행운의 숫자</div>
+            <div class="font-bold">${luckyNums[myEl].join(', ')}</div>
+          </div>
+          <div class="rounded-2xl bg-white/8 border border-white/15 p-3">
+            <div class="text-[11px] text-mystic-200/70 mb-1">🐾 띠동물</div>
+            <div class="font-bold">${yearAnimal.replace(/[🐭🐮🐯🐰🐲🐍🐴🐑🐵🐔🐶🐷]/g,'').trim()}</div>
+          </div>
+        </div>
+      `;
+      result.appendChild(lucky);
+
+      // 다시하기 버튼 표시
+      document.getElementById('reset-btn').classList.remove('hidden');
+
+      // 스크롤
+      setTimeout(() => {
+        result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
+
+    /* ────────────────────────────────────────────────
+       7. 폼 제출
+       ──────────────────────────────────────────────── */
+    const form = document.getElementById('saju-form');
+    const unknownTimeChk = document.getElementById('unknown-time');
+    const timeInput = document.getElementById('birthtime');
+
+    unknownTimeChk.addEventListener('change', e => {
+      timeInput.disabled = e.target.checked;
+      if (e.target.checked) timeInput.value = '';
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const dateStr = document.getElementById('birthdate').value;
+      if (!dateStr) {
+        alert('🎂 생년월일을 입력해주세요!');
+        return;
+      }
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const hasTime = !unknownTimeChk.checked && timeInput.value;
+      let hour = 12, minute = 0;
+      if (hasTime) {
+        const [hh, mm] = timeInput.value.split(':').map(Number);
+        hour = hh; minute = mm;
+      }
+      const gender = (form.querySelector('input[name="gender"]:checked') || {}).value || 'female';
+
+      const saju = calcSaju({
+        year: y, month: m, day: d,
+        hour, minute, hasTime: !!hasTime
+      });
+      const elements = calcElements(saju);
+      const fortune = getFortune(saju, elements);
+
+      renderResult(
+        { year: y, month: m, day: d, hour, minute, hasTime: !!hasTime, gender },
+        saju, elements, fortune
+      );
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      document.getElementById('result-section').classList.add('hidden');
+      document.getElementById('reset-btn').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
